@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<title>AI video లేకుండా Anime: Claude తో Cel Animation (Free Guide)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1080px 1350px; margin: 0; }
+  :root { --ink:#1d1a18; --muted:#6d625a; --cream:#fff8f0; --paper:#fdf4ea; --orange:#D97757; --orange2:#F2A07A; --green:#2f5d4a; --line:#ecdccb; --blue:#2f78c4; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#e9e2da; }
+  body { font-family:"Noto Sans Telugu","Inter",sans-serif; color:var(--ink); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .page { width:1080px; height:1350px; position:relative; overflow:hidden; background:var(--paper); page-break-after:always; break-after:page; padding:110px 84px 120px; }
+  .page:last-child { page-break-after:auto; break-after:auto; }
+  .top { position:absolute; top:0; left:0; right:0; height:74px; display:flex; align-items:center; justify-content:space-between; padding:0 84px; font:700 20px Inter,sans-serif; color:var(--muted); border-bottom:2px solid var(--line); }
+  .top b { color:var(--orange); }
+  .foot { position:absolute; left:0; right:0; bottom:0; height:78px; display:flex; align-items:center; justify-content:space-between; padding:0 84px; background:var(--ink); color:#fff; font:700 22px Inter,sans-serif; }
+  .foot .h { display:flex; gap:26px; align-items:center; }
+  .foot .h span { display:flex; align-items:center; gap:10px; }
+  .ig { width:26px; height:26px; border-radius:8px; background:linear-gradient(45deg,#f9a23b,#e1306c 55%,#8a3ab9); display:inline-block; position:relative; }
+  .ig::after { content:""; position:absolute; inset:6px; border:2.5px solid #fff; border-radius:50%; }
+  .foot .n { color:var(--orange2); }
+  h1,h2,h3 { font-family:"Baloo Tammudu 2","Noto Sans Telugu",sans-serif; margin:0; line-height:1.15; }
+  h2 { font-size:58px; font-weight:800; }
+  h3 { font-size:34px; font-weight:800; margin:26px 0 8px; }
+  .kicker { font:800 22px Inter,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--orange); margin-bottom:10px; }
+  p, li { font-size:25px; line-height:1.6; }
+  p { margin:12px 0; }
+  ul { margin:8px 0; padding-left:30px; }
+  li { margin:6px 0; }
+  .en { font-family:Inter,sans-serif; font-weight:600; }
+  .muted { color:var(--muted); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  .card { background:#fff; border:2px solid var(--line); border-radius:24px; padding:22px 26px; }
+  .shot { border-radius:22px; overflow:hidden; box-shadow:0 18px 40px rgba(60,40,20,.18); border:4px solid #fff; background:#000; }
+  .shot img { display:block; width:100%; }
+  .cap { font-size:19px; color:var(--muted); margin-top:8px; text-align:center; }
+  .prompt { background:#1b1714; color:#f2e9df; border-radius:20px; padding:18px 24px; font:500 17.5px/1.5 "JetBrains Mono",monospace; white-space:pre-wrap; position:relative; }
+  .prompt .lbl { display:inline-block; font:800 15px Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; background:var(--orange); color:#fff; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+  .prompt b { color:var(--orange2); font-weight:700; }
+  .num { display:inline-flex; width:64px; height:64px; border-radius:20px; background:var(--orange); color:#fff; font:900 34px Inter,sans-serif; align-items:center; justify-content:center; margin-right:18px; flex:none; }
+  .steph { display:flex; align-items:center; margin-bottom:18px; }
+  .tip { background:#fff3e3; border-left:8px solid var(--orange); border-radius:16px; padding:16px 22px; font-size:23px; margin-top:20px; }
+  table { width:100%; border-collapse:separate; border-spacing:0 10px; }
+  td { background:#fff; padding:14px 18px; font-size:22px; vertical-align:top; border-top:2px solid var(--line); border-bottom:2px solid var(--line); }
+  td:first-child { border-left:2px solid var(--line); border-radius:16px 0 0 16px; font:800 23px Inter,sans-serif; width:250px; }
+  td:last-child { border-right:2px solid var(--line); border-radius:0 16px 16px 0; width:170px; font:700 19px Inter,sans-serif; color:var(--green); }
+  .pill { display:inline-block; background:#fff; border:2px solid var(--line); border-radius:999px; padding:6px 16px; font:700 20px Inter,sans-serif; margin:4px 6px 4px 0; }
+  .flow { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:26px; }
+  .flow .card { display:flex; align-items:flex-start; gap:16px; padding:20px; }
+  .flow .num { width:52px; height:52px; font-size:26px; border-radius:16px; }
+  .flow b { font-family:"Baloo Tammudu 2",sans-serif; font-size:28px; display:block; }
+  .flow span { font-size:20px; color:var(--muted); line-height:1.45; }
+  /* cover */
+  .cover { background:linear-gradient(170deg,#3d8fe0 0%,#8ccaf2 42%,#ffe2c4 64%,#fdf4ea 64.2%); padding:0; }
+  .cover .hero { position:absolute; right:56px; top:300px; width:430px; border-radius:30px; overflow:hidden; border:6px solid #fff; box-shadow:0 30px 60px rgba(0,0,0,.25); transform:rotate(3deg); }
+  .cover .hero img { display:block; width:100%; }
+  .cover .t { position:absolute; left:84px; top:150px; width:560px; }
+  .cover h1 { font-size:86px; font-weight:800; color:#fff; text-shadow:0 6px 24px rgba(20,40,80,.35); }
+  .cover h1 em { font-style:normal; color:#ffe08a; }
+  .cover .sub { margin-top:24px; background:rgba(255,255,255,.92); border-radius:24px; padding:22px 26px; font-size:27px; line-height:1.5; }
+  .cover .badges { position:absolute; left:84px; bottom:150px; width:560px; }
+  .cover .free { display:inline-block; background:var(--orange); color:#fff; font:900 30px Inter,sans-serif; padding:12px 26px; border-radius:18px; transform:rotate(-3deg); margin-bottom:20px; }
+  .who { position:absolute; right:84px; bottom:150px; display:flex; gap:16px; align-items:center; }
+  .who img { width:120px; height:120px; object-fit:cover; object-position:top; border-radius:50%; background:#fff; border:5px solid #fff; box-shadow:0 10px 24px rgba(0,0,0,.15); }
+
+  .crop img { object-fit:cover; object-position:center top; }
+  .kicker { margin-bottom:18px; }
+  p, li { font-size:23px; }
+  td:first-child { font-family:"Baloo Tammudu 2","Noto Sans Telugu",Inter,sans-serif !important; font-weight:700 !important; }
+  .cover h1 { font-size:72px; }
+  .cover .t { width:520px; top:130px; }
+  .cover .hero { width:400px; top:330px; }
+  .flow .card { padding:14px 16px; }
+  .flow span { font-size:19px; }
+  .flow b { font-size:26px; }
+  h2 { line-height:1.32; padding-top:6px; }
+  .top { font-family:Inter,"Noto Sans Telugu",sans-serif; }
+  .pill, .cap, .flow span { font-family:Inter,"Noto Sans Telugu",sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ 1 COVER -->
+<section class="page cover">
+  <div class="t">
+    <div class="kicker" style="color:#fff">Free guide · తెలుగు లో</div>
+    <h1>AI video లేకుండా <em>Anime</em><br>Claude తో Cel Animation</h1>
+    <div class="sub">ఒక్క frame కూడా generate చేయకుండా, <b>code</b> తో browser లోనే anime scene చేయడం ఎలా? మొత్తం process, prompts, tools అన్నీ ఈ guide లో.</div>
+  </div>
+  <div class="hero"><img src="img/hook.jpg"></div>
+  <div class="badges">
+    <div class="free">FREE · 7 steps</div><br>
+    <span class="pill">Claude Code</span><span class="pill">HTML Canvas</span><span class="pill">Web Audio</span><span class="pill">WebCodecs</span>
+  </div>
+  <div class="who"><img src="img/ashok.webp"><img src="img/claude.webp" style="object-position:left center;object-fit:cover"></div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">01</div></div>
+</section>
+
+<!-- ============================================================ 2 IDEA -->
+<section class="page">
+  <div class="top"><span><b>Cel Stand</b> Guide</span><span>ఈ guide లో ఏముంది</span></div>
+  <div class="kicker">The idea</div>
+  <h2>ఇది video కాదు. ఇది code.</h2>
+  <p>Japan లో పాత anime studios ఒక <b class="en">cel stand</b> మీద పని చేసేవారు: background ఒక sheet, characters వేరే transparent sheets (cels). Camera కింద ఆ sheets ని కదిలిస్తూ, బొమ్మలు మారుస్తూ animation చేసేవారు.</p>
+  <p>మనం అదే పని <b>browser లో code</b> తో చేస్తాం. బొమ్మలు <b>stills</b> మాత్రమే. ప్రతి frame ని <b class="en">HTML canvas</b> మీద code గీస్తుంది: clouds కదలడం, నీళ్ల అలలు, నోరు మారడం, అన్నీ.</p>
+  <div class="grid2" style="margin-top:26px">
+    <div><div class="shot crop"><img src="img/hook.jpg" style="height:560px"></div><div class="cap">Final scene · 9:16 reel</div></div>
+    <div><div class="shot crop"><img src="img/layers3d.jpg" style="height:560px"></div><div class="cap">అదే scene, layers గా విడదీస్తే</div></div>
+  </div>
+  <div class="tip">ఎందుకు ఇలా? Video generate చేస్తే మళ్ళీ మార్చలేం. ఇక్కడ background, jacket color, dialogue ఏది మార్చినా, మళ్ళీ export చేస్తే చాలు.</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">02</div></div>
+</section>
+
+<!-- ============================================================ 3 TOOLS -->
+<section class="page">
+  <div class="top"><span><b>Cel Stand</b> Guide</span><span>Tools list</span></div>
+  <div class="kicker">What you need</div>
+  <h2>Tools list</h2>
+  <p class="muted">ఈ reel చేయడానికి నేను వాడిన tools ఇవే. Expensive editing software ఏదీ అవసరం లేదు.</p>
+  <table>
+    <tr><td>Claude Code</td><td>మొత్తం web app ని build చేసింది, test చేసింది. మీరు చెప్తే చాలు, code అదే రాస్తుంది.</td><td>Claude Pro / Max</td></tr>
+    <tr><td>Image generator</td><td>మీ avatar, character sheet, background painting కోసం. Edit option ఉన్నది మంచిది.</td><td>Any · free tiers</td></tr>
+    <tr><td>ElevenLabs</td><td>Dialogue voice over. ఒక్కో line కి ఒక file.</td><td>Free tier</td></tr>
+    <tr><td>Chrome / Edge</td><td>App browser లోనే run అవుతుంది. MP4 export కూడా browser లోనే.</td><td>Free</td></tr>
+    <tr><td>Node.js</td><td>App ని మీ computer లో start చేయడానికి (Claude Code చెప్తుంది).</td><td>Free</td></tr>
+    <tr><td>FFmpeg</td><td>Optional: final reel ని join చేయడం, audio mix.</td><td>Free</td></tr>
+  </table>
+  <h3>App లోపల వాడిన technology</h3>
+  <span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">HTML Canvas</span><span class="pill">Web Audio API</span><span class="pill">WebCodecs</span><span class="pill">mp4-muxer</span><span class="pill">CSS 3D</span><span class="pill">OpenCV</span>
+  <div class="tip">Code రాయడం రాకపోయినా పర్లేదు. ప్రతి step కి copy చేసుకునే prompt ఇచ్చా. Claude Code కి paste చేయండి, అంతే.</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">03</div></div>
+</section>
+
+<!-- ============================================================ 4 FLOW -->
+<section class="page">
+  <div class="top"><span><b>Cel Stand</b> Guide</span><span>మొత్తం process</span></div>
+  <div class="kicker">The workflow</div>
+  <h2>7 steps లో anime scene</h2>
+  <div class="flow" style="margin-top:18px">
+    <div class="card"><div class="num">1</div><div><b>Characters</b><span>Avatar + character sheet. Mouth, blink drawings.</span></div></div>
+    <div class="card"><div class="num">2</div><div><b>Background</b><span>ఒక్క painting → sky, clouds, scenery layers.</span></div></div>
+    <div class="card"><div class="num">3</div><div><b>Voice</b><span>Tenglish script, ElevenLabs, line by line.</span></div></div>
+    <div class="card"><div class="num">4</div><div><b>Build the app</b><span>Claude Code తో Cel Stand web app.</span></div></div>
+    <div class="card"><div class="num">5</div><div><b>Animate</b><span>Layers, lip-sync, poses, effects, anime look.</span></div></div>
+    <div class="card"><div class="num">6</div><div><b>Export</b><span>Browser నుంచే MP4 · 1080×1920.</span></div></div>
+    <div class="card" style="grid-column:span 2"><div class="num">7</div><div><b>Reel &amp; post</b><span>Captions, safe zones, one keyword ask, 5 hashtags.</span></div></div>
+  </div>
+  <div class="shot crop" style="margin-top:22px"><img src="img/editor.png" style="height:330px; object-position:center 30%"></div>
+  <div class="cap">నా Cel Stand editor: left లో layers, center లో stage, right లో pose × mouth table</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">04</div></div>
+</section>
+
+<!-- ============================================================ 5 STEP 1 -->
+<section class="page">
+  <div class="top"><span><b>Cel Stand</b> Guide</span><span>Step 1 · Characters</span></div>
+  <div class="steph"><div class="num">1</div><h2>Characters (cels)</h2></div>
+  <p>మొదట మీ character ఒక <b>base cel</b>. తర్వాత అదే image ని <b>edit</b> చేసి నోరు, కళ్ళు మారిన drawings. అన్నీ <b>same size, same position</b> లో ఉండాలి, sheets లాగా ఒకదానిపై ఒకటి సరిగ్గా కూర్చోవాలి.</p>
+  <div class="grid2" style="grid-template-columns:0.7fr 1.3fr; align-items:center">
+    <div class="card" style="text-align:center; padding:12px"><img src="img/ashok.webp" style="height:300px"><div class="cap">Base cel</div></div>
+    <div><img src="img/cels.png" style="width:100%; height:330px; object-fit:cover; object-position:top; border-radius:18px"><div class="cap">ఒకే image నుంచి: closed · half · open · blink</div></div>
+  </div>
+  <div class="prompt" style="margin-top:22px"><span class="lbl">Prompt · base cel</span>
+3D clay toy style character, soft studio lighting, <b>[describe yourself: age, hair, glasses, beard, outfit]</b>, sitting relaxed and facing the camera at a slight three-quarter angle, mouth closed, eyes open. Waist-up, centred, fixed camera. Plain solid green background (#00FF00), nothing else, no shadow on the background.</div>
+  <div class="prompt" style="margin-top:14px"><span class="lbl">Edit prompts · same image</span>
+Edit this image. Change ONLY the mouth: <b>slightly open</b> / <b>wide open, showing teeth and tongue</b>. Keep every other pixel the same.
+Edit this image. Change ONLY the eyes: <b>both eyes gently closed</b>. Keep everything else the same.</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">05</div></div>
+</section>
+
+<!-- ============================================================ 6 STEP 1b -->
+<section class="page">
+  <div class="top"><span><b>Cel Stand</b> Guide</span><span>Step 1 · Second character</span></div>
+  <div class="kicker">Step 1 · continued</div>
+  <h2>రెండో character + Generator edit చేయలేకపోతే?</h2>
+  <p>నా reel లో రెండో character <b>Claude emoji</b>: Happy, Thinking అని రెండు poses. ఒక్కో pose కి closed / half / open / blink drawings.</p>
+  <div class="card" style="text-align:center; margin:14px 0; padding:10px"><img src="img/claude.webp" style="height:250px"></div>
+  <p>మీ image generator కి edit option లేకపోతే, Claude Code చేత code తో mouth, blink drawings తయారు చేయించండి. నేను అదే చేశా:</p>
+  <div class="prompt"><span class="lbl">Prompt · Claude Code</span>
+I have a transparent PNG of my character (<b>avatar.png</b>). Using Python and OpenCV, make aligned cels on the same canvas size:
+1) "closed": the original.
+2) "half" and "open": paint out the mouth with inpainting, then draw a soft clay-style open mouth (dark inside, tongue, a hint of teeth for "open") at the mouth position.
+3) "blink": inpaint the eyes and draw soft closed-eyelid curves.
+4) "surprised": lift the eyebrows by about 15 px, refilling the old brow area from the forehead skin above.
+Show me a contact sheet of the face area so I can check every cel.</div>
+  <div class="tip">Tip: character కి 2 poses చాలు. Pose మారినప్పుడు viewer కి animation బాగా feel అవుతుంది.</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">06</div></div>
+</section>
+
+<!-- ============================================================ 7 STEP 2 -->
+<section class="page">
+  <div class="top"><span><b>Cel Stand</b> Guide</span><span>Step 2 · Background</span></div>
+  <div class="steph"><div class="num">2</div><h2>Background: ఒక్క painting</h2></div>
+  <p>ఒకే background painting చాలు. App దాన్ని మూడు layers గా విడదీస్తుంది: <b>sky</b> (కదలదు), <b>clouds</b> (నెమ్మదిగా drift), <b>scenery</b> (నీళ్లు ripple).</p>
+  <div class="grid2" style="align-items:start">
+    <div><img src="img/bgprev.png" style="width:100%; border-radius:18px; box-shadow:0 12px 30px rgba(0,0,0,.15)"><div class="cap">River, sea: రెండు backgrounds, ఒక్క click తో swap</div></div>
+    <div>
+      <div class="prompt"><span class="lbl">Prompt · background</span>
+Background art for 2D animation, <b>3D clay diorama style</b> to match my characters, no people. Vertical 9:16. A calm river bank at a bright afternoon: sky with distinct white puffy clouds across the top half, distant hills, a clear horizontal band of water below the horizon, grassy bank in the foreground. Keep the lower middle open for characters.</div>
+      <div class="tip" style="font-size:21px">Water ని ఒక horizontal band లో ఉంచమని చెప్పండి. అప్పుడు <b>water mask</b> ఇచ్చి, నీళ్లు మాత్రమే కదిలేలా చేయొచ్చు; ముందు నిలబడిన వాళ్ళు కదలరు.</div>
+    </div>
+  </div>
+  <h3>Sea version కూడా చేయండి</h3>
+  <p>అదే prompt లో "river" బదులు "beach with a foam line and sand". Reel లో "background మార్చగలవా?" moment కోసం.</p>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">07</div></div>
+</section>
+
+<!-- ============================================================ 8 STEP 3 -->
+<section class="page">
+  <div class="top"><span><b>Cel Stand</b> Guide</span><span>Step 3 · Voice</span></div>
+  <div class="steph"><div class="num">3</div><h2>Voice over</h2></div>
+  <p>12 seconds scene కి 4 lines చాలు. Script ని Tenglish లో రాయండి, ElevenLabs లో voice తయారు చేయండి.</p>
+  <div class="card">
+    <p><span class="pill" style="background:var(--green);color:#fff;border:0">Ashok</span> Claude, ఈ నది దగ్గర కూర్చుంటే anime scene లా ఉంది కదా?</p>
+    <p><span class="pill" style="background:var(--orange);color:#fff;border:0">Claude</span> అవును Ashok! కానీ ఇది video కాదు. మొత్తం code!</p>
+    <p><span class="pill" style="background:var(--green);color:#fff;border:0">Ashok</span> Code ఆ? మరి background ని sea కి మార్చగలవా?</p>
+    <p><span class="pill" style="background:var(--orange);color:#fff;border:0">Claude</span> ఒక్క click! ఇదే anime magic!</p>
+  </div>
+  <h3>Lip-sync ఎలా పని చేస్తుంది</h3>
+  <p>Voice file ని app <b class="en">Web Audio</b> తో చదువుతుంది. Voice ఎంత loud గా ఉందో చూసి, ఒక second కి <b>12 సార్లు</b> నోరు drawing మారుస్తుంది (anime లో "on twos" అంటారు).</p>
+  <div class="shot crop" style="width:70%; margin:14px auto 0"><img src="img/voice.jpg" style="height:330px; object-position:center 12%"></div>
+  <div class="tip">ఒక్కో line కి వేరే file చేయండి, ప్రతి file ని దాని character కి assign చేయండి. ఒకే file లో రెండు voices ఉంటే, pause దగ్గర cut చేయండి.</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">08</div></div>
+</section>
+
+<!-- ============================================================ 9 STEP 4 -->
+<section class="page">
+  <div class="top"><span><b>Cel Stand</b> Guide</span><span>Step 4 · Build with Claude Code</span></div>
+  <div class="steph"><div class="num">4</div><h2>Claude Code తో app build</h2></div>
+  <p>ఇదే ముఖ్యమైన step. ఈ prompt ని Claude Code కి paste చేయండి. ఒక్కో feature build చేసి, browser లో test చేసి చూపిస్తుంది.</p>
+  <div class="prompt" style="font-size:17.5px"><span class="lbl">Master prompt · Claude Code</span>
+Build me a browser app called "Cel Stand" with <b>React + TypeScript + Vite</b>. It makes anime-style scenes from still images, with no generated video. Draw every frame on an <b>HTML canvas</b>.
+
+1. Layers: image layers (sky, clouds, scenery) and character layers, in order. Drag to move, corner handle to resize (characters resize from their feet).
+2. Clouds: a layer can drift sideways forever, mirrored so there is no seam.
+3. Water: a layer can ripple inside a horizontal band; with a <b>water mask</b> image only masked pixels move.
+4. Characters: poses, each with drawings for closed / half / open mouth and blink, all the same canvas size. Auto blink every 3-4 s.
+5. Lip-sync: read each voice file with <b>Web Audio</b>, measure loudness, pick the mouth drawing <b>12 times per second</b>.
+6. Timeline: voice clips, pose changes, camera pan/zoom keys, timed show/hide of layers (to swap river to sea at a set second).
+7. Effects: sakura, light particles, speed lines; an anime finish (glow, colour grade, sun rays, grain).
+8. Export: render every frame at its exact time and encode an <b>MP4 with WebCodecs + mp4-muxer</b>, 1080x1920, 30 fps, audio mixed in.
+9. Save / open the whole project as one JSON file.
+Test each feature in Chromium and show me screenshots.</div>
+  <div class="tip">ఒకేసారి అంతా అడగకుండా, 1-3 ముందు, తర్వాత 4-6, తర్వాత 7-9 అని దశలుగా అడిగితే ఇంకా బాగా వస్తుంది.</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">09</div></div>
+</section>
+
+<!-- ============================================================ 10 STEP 5 -->
+<section class="page">
+  <div class="top"><span><b>Cel Stand</b> Guide</span><span>Step 5 · Animate</span></div>
+  <div class="steph"><div class="num">5</div><h2>Animate: layer by layer</h2></div>
+  <div class="grid2">
+    <div><div class="shot crop"><img src="img/canvas.jpg" style="height:560px"></div><div class="cap">Canvas ప్రతి frame ని layer by layer గీస్తుంది</div></div>
+    <div>
+      <h3 style="margin-top:0">Checklist</h3>
+      <ul>
+        <li><b>Order:</b> sky → clouds → river → sea → characters → effects</li>
+        <li><b>Parallax:</b> sky తక్కువ, characters ఎక్కువ కదలాలి</li>
+        <li><b>Voices:</b> ఒక్కో clip ని character కి assign</li>
+        <li><b>Poses:</b> question అడిగినప్పుడు "surprised", వింటున్నప్పుడు "thinking"</li>
+        <li><b>Idle:</b> చిన్న breathe / float, బొమ్మ బతికున్నట్టు</li>
+        <li><b>Swap:</b> river "show until 13.5s", sea "show from 13.5s"</li>
+        <li><b>Burst:</b> swap దగ్గర speed lines + whoosh</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div><div class="shot crop"><img src="img/toggle.jpg" style="height:330px; object-position:center 22%"></div><div class="cap">River → Sea, ఒక్క click</div></div>
+    <div><div class="shot crop"><img src="img/sea.jpg" style="height:330px; object-position:center 22%"></div><div class="cap">Swap + speed lines + sakura</div></div>
+  </div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">10</div></div>
+</section>
+
+<!-- ============================================================ 11 STEP 6 -->
+<section class="page">
+  <div class="top"><span><b>Cel Stand</b> Guide</span><span>Step 6 · Export</span></div>
+  <div class="steph"><div class="num">6</div><h2>Export: browser నుంచే MP4</h2></div>
+  <p>Export button నొక్కితే app ప్రతి frame ని దాని exact time కి గీసి, <b class="en">WebCodecs</b> తో H.264 MP4 గా encode చేస్తుంది. Computer slow అయినా frames drop అవ్వవు.</p>
+  <div class="grid2" style="align-items:center">
+    <div class="shot crop"><img src="img/export.jpg" style="height:600px; object-position:center 30%"></div>
+    <div>
+      <div class="card">
+        <p><b class="en">Settings</b></p>
+        <ul>
+          <li>9:16 · 1080 × 1920</li>
+          <li>30 fps</li>
+          <li>Mouth changes: 12 / second</li>
+          <li>Chrome or Edge (WebCodecs)</li>
+        </ul>
+      </div>
+      <div class="tip" style="font-size:21px">Background noise వస్తే: ambience volume తగ్గించండి, లేదా తీసేయండి. Voice clean గా ఉంటే చాలు.</div>
+    </div>
+  </div>
+  <h3>Explainer reel కూడా code తోనే</h3>
+  <p>నా reel లో explainer part (cards, captions, 3D layers) కూడా ఒక web page. Claude Code ప్రతి frame ని screenshot తీసి, FFmpeg తో video + audio join చేసింది.</p>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">11</div></div>
+</section>
+
+<!-- ============================================================ 12 STEP 7 -->
+<section class="page">
+  <div class="top"><span><b>Cel Stand</b> Guide</span><span>Step 7 · Reel &amp; post</span></div>
+  <div class="steph"><div class="num">7</div><h2>Reel ని post చేసే ముందు</h2></div>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">Captions</h3>
+      <ul>
+        <li>ఒక్కో card కి 2-4 words</li>
+        <li>Face మీద కాదు: chest దగ్గర, chin కింద</li>
+        <li>Rounded Telugu font: <b class="en">Baloo Tammudu 2</b></li>
+        <li>English words వేరే color లో</li>
+      </ul>
+      <h3>Safe zone</h3>
+      <ul>
+        <li>పైన 230 px, కింద 480 px లో text వద్దు</li>
+        <li>Right side 230 px కూడా ఖాళీ</li>
+      </ul>
+    </div>
+    <div class="shot crop"><img src="img/cta.jpg" style="height:600px; object-position:center 25%"></div>
+  </div>
+  <h3>Caption &amp; hashtags</h3>
+  <ul>
+    <li>మొదటి line లోనే ఒకే ఒక ask: <b>Comment "KEYWORD"</b></li>
+    <li>Search కోసం phrases caption లో రాయండి: "anime animation", "Claude Code"</li>
+    <li>Hashtags <b>5 మాత్రమే</b> (Instagram limit), specific గా. #viral, #fyp వద్దు.</li>
+  </ul>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">12</div></div>
+</section>
+
+<!-- ============================================================ 13 TROUBLESHOOT -->
+<section class="page">
+  <div class="top"><span><b>Cel Stand</b> Guide</span><span>Problems &amp; fixes</span></div>
+  <div class="kicker">Troubleshooting</div>
+  <h2>ఇలా జరిగితే ఇలా చేయండి</h2>
+  <table style="margin-top:16px">
+    <tr><td>Mouth జారుతోంది</td><td colspan="2" style="border-right:2px solid var(--line); border-radius:0 16px 16px 0; width:auto; font:400 22px 'Noto Sans Telugu',sans-serif; color:var(--ink)">Drawings same canvas size లో లేవు. అన్నీ base image నుంచే edit చేయండి.</td></tr>
+    <tr><td>నోరు ఆగకుండా కదులుతోంది</td><td colspan="2" style="border-right:2px solid var(--line); border-radius:0 16px 16px 0; width:auto; font:400 22px 'Noto Sans Telugu',sans-serif; color:var(--ink)">Voice clip తప్పు character కి assign అయింది, లేదా voice లో noise ఉంది.</td></tr>
+    <tr><td>Telugu letters విడిపోయాయి</td><td colspan="2" style="border-right:2px solid var(--line); border-radius:0 16px 16px 0; width:auto; font:400 22px 'Noto Sans Telugu',sans-serif; color:var(--ink)">Canvas లో గీసే ముందు Telugu font ని load చేయించండి (Claude Code కి చెప్పండి: "preload the Telugu font subset before rendering").</td></tr>
+    <tr><td>నీళ్లతో పాటు poles కదులుతున్నాయి</td><td colspan="2" style="border-right:2px solid var(--line); border-radius:0 16px 16px 0; width:auto; font:400 22px 'Noto Sans Telugu',sans-serif; color:var(--ink)">Water mask వాడండి, లేదా ఆ objects ని వేరే layer లో పెట్టండి.</td></tr>
+    <tr><td>Background noise</td><td colspan="2" style="border-right:2px solid var(--line); border-radius:0 16px 16px 0; width:auto; font:400 22px 'Noto Sans Telugu',sans-serif; color:var(--ink)">Ambience track తీసేయండి లేదా volume తగ్గించండి.</td></tr>
+    <tr><td>Video చిన్నగా cut అయింది</td><td colspan="2" style="border-right:2px solid var(--line); border-radius:0 16px 16px 0; width:auto; font:400 22px 'Noto Sans Telugu',sans-serif; color:var(--ink)">Audio video కంటే ముందే ఆగిపోయింది. Audio ని video length వరకు silence తో pad చేయండి.</td></tr>
+    <tr><td>Characters, background match కావట్లేదు</td><td colspan="2" style="border-right:2px solid var(--line); border-radius:0 16px 16px 0; width:auto; font:400 22px 'Noto Sans Telugu',sans-serif; color:var(--ink)">రెండిటికీ ఒకే style prompt వాడండి (ఉదా: "3D clay style").</td></tr>
+  </table>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">13</div></div>
+</section>
+
+<!-- ============================================================ 14 BACK -->
+<section class="page" style="background:linear-gradient(180deg,#fdf4ea 0%,#ffe2c4 100%)">
+  <div class="top"><span><b>Cel Stand</b> Guide</span><span>మీ turn</span></div>
+  <div style="text-align:center; margin-top:40px">
+    <div class="kicker">Your turn</div>
+    <h2 style="font-size:72px">ఇప్పుడు మీ వంతు! 🎬</h2>
+    <p style="font-size:28px; max-width:820px; margin:20px auto">మీ avatar తో మీ first anime scene చేసి, reel లో నన్ను tag చేయండి.</p>
+  </div>
+  <div style="display:flex; justify-content:center; gap:30px; margin-top:40px">
+    <div class="card" style="text-align:center; width:420px"><img src="img/ashok.webp" style="width:220px; height:220px; object-fit:cover; object-position:top; border-radius:50%; background:#f3e9de"><h3 style="margin-top:16px">@ashokkumar.ai</h3><p class="muted" style="font-size:22px">AI tools · తెలుగు లో how-tos</p></div>
+    <div class="card" style="text-align:center; width:420px"><img src="img/sheet.webp" style="width:220px; height:220px; object-fit:cover; object-position:52% top; border-radius:50%; background:#f3e9de"><h3 style="margin-top:16px">@ashokchandravamshi</h3><p class="muted" style="font-size:22px">Cinema · Learn Filmmaking with Claude</p></div>
+  </div>
+  <div class="tip" style="max-width:860px; margin:44px auto 0; text-align:center">Follow చేయండి, ఈ guide ని filmmaker / animator friend కి share చేయండి. 📌</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">14</div></div>
+</section>
+
+</body>
+</html>
