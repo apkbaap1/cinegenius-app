@@ -1,23 +1,11 @@
-🎬 ఇది AI video కాదు. మొత్తం code! 👀
-Anime scene కి studio అవసరం లేదు, video generate చేయాల్సిన అవసరం కూడా లేదు.
+Comment ANIME: tools list + steps మీ DM కి పంపిస్తా 📩 ఈ 12 seconds anime లో ఒక్క frame కూడా AI video కాదు.
 
-📘 Tools list + steps కావాలంటే comment లో "ANIME" అని రాయండి — మీ DM కి పంపిస్తా! 📩
+నా avatar, Claude కలిసి నది దగ్గర మాట్లాడే 12 seconds anime scene. Video generate చేయలేదు. Browser లో HTML canvas మీద ప్రతి frame ని code గీస్తుంది.
 
-ఈ reel లో:
-✅ నా avatar, Claude కలిసి నది దగ్గర మాట్లాడే 12 seconds anime scene
-✅ Browser లో HTML canvas మీద ప్రతి frame ని code ఎలా గీస్తుందో
-✅ Sky, clouds, నీళ్లు, characters — layer by layer, Japan anime studios లాగే
-✅ నా voice నుంచి ఒక second కి 12 సార్లు నోరు మారే lip-sync
-✅ ఒక్క click తో river నుంచి sea — re-generate అవసరం లేదు
+Japan anime studios లాగే layer by layer: sky, clouds, నీళ్లు, మేమిద్దరం వేరే layers. నా voice ని బట్టి ఒక second కి 12 సార్లు నోరు మారుతుంది. River నుంచి sea కి ఒక్క click.
 
-🛠 Tools: Claude Code · React · TypeScript · HTML Canvas · Web Audio · WebCodecs
+ఈ anime animation web app మొత్తం Claude Code తో build చేశా. React, TypeScript, HTML canvas, Web Audio. Export కి WebCodecs, direct గా browser నుంచే MP4.
 
-✍️ Mee Turn: మీ avatar తో ఏ scene చేయాలనుకుంటున్నారు? Comments లో చెప్పండి 👇
+Anime animation without AI video · Claude Code in Telugu · HTML canvas animation
 
-ఒక్క frame కూడా generate చేయలేదు. అయినా anime మాత్రం ఉంది. 🎥
-
-📌 Save చేసుకోండి · Animation చేయాలనుకునే friend ని tag చేయండి
-
-Anime without AI video · cel animation in the browser · HTML canvas animation · Claude Code project in Telugu
-
-#ClaudeAI #AIinTelugu #TeluguCreators #AITools #ClaudeCode #Anime #CelAnimation #WebDev
+#ClaudeAI #AIinTelugu #AnimeArt #ClaudeCode #TeluguCreators
