@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<title>Claude తో Architecture Studio: 17 Free GitHub Tools (Free Guide)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;500;700&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1080px 1350px; margin: 0; }
+  :root { --ink:#1d1a18; --muted:#6d625a; --cream:#fff8f0; --paper:#fdf4ea; --orange:#D97757; --orange2:#F2A07A; --green:#2f5d4a; --line:#ecdccb; --blue:#2f78c4; --night:#16202b; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:#e9e2da; }
+  body { font-family:"Noto Sans Telugu","Inter",sans-serif; color:var(--ink); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  a { color:inherit; text-decoration:none; }
+  .page { width:1080px; height:1350px; position:relative; overflow:hidden; background:var(--paper); page-break-after:always; break-after:page; padding:110px 84px 120px; }
+  .page:last-child { page-break-after:auto; break-after:auto; }
+  .top { position:absolute; top:0; left:0; right:0; height:74px; display:flex; align-items:center; justify-content:space-between; padding:0 84px; font:700 20px Inter,"Noto Sans Telugu",sans-serif; color:var(--muted); border-bottom:2px solid var(--line); }
+  .top b { color:var(--orange); }
+  .foot { position:absolute; left:0; right:0; bottom:0; height:78px; display:flex; align-items:center; justify-content:space-between; padding:0 84px; background:var(--ink); color:#fff; font:700 22px Inter,sans-serif; }
+  .foot .h { display:flex; gap:26px; align-items:center; }
+  .foot .h span { display:flex; align-items:center; gap:10px; }
+  .ig { width:26px; height:26px; border-radius:8px; background:linear-gradient(45deg,#f9a23b,#e1306c 55%,#8a3ab9); display:inline-block; position:relative; }
+  .ig::after { content:""; position:absolute; inset:6px; border:2.5px solid #fff; border-radius:50%; }
+  .foot .n { color:var(--orange2); }
+  h1,h2,h3 { font-family:"Baloo Tammudu 2","Noto Sans Telugu",sans-serif; margin:0; line-height:1.3; }
+  h2 { font-size:56px; font-weight:800; padding-top:6px; }
+  h3 { font-size:32px; font-weight:800; margin:22px 0 6px; }
+  .kicker { font:800 22px Inter,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--orange); margin-bottom:16px; }
+  p, li { font-size:23px; line-height:1.6; }
+  p { margin:10px 0; }
+  ul, ol { margin:8px 0; padding-left:30px; }
+  li { margin:5px 0; }
+  .muted { color:var(--muted); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .card { background:#fff; border:2px solid var(--line); border-radius:24px; padding:20px 24px; }
+  .shot { border-radius:22px; overflow:hidden; box-shadow:0 18px 40px rgba(60,40,20,.18); border:4px solid #fff; background:#000; }
+  .shot img { display:block; width:100%; object-fit:cover; object-position:center top; }
+  .cap { font:600 18px Inter,"Noto Sans Telugu",sans-serif; color:var(--muted); margin-top:8px; text-align:center; }
+  .prompt { background:#1b1714; color:#f2e9df; border-radius:20px; padding:18px 24px; font:500 17.5px/1.5 "JetBrains Mono",monospace; white-space:pre-wrap; }
+  .prompt .lbl { display:inline-block; font:800 15px Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; background:var(--orange); color:#fff; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+  .prompt b { color:var(--orange2); font-weight:700; }
+  .tip { background:#fff3e3; border-left:8px solid var(--orange); border-radius:16px; padding:14px 22px; font-size:22px; margin-top:18px; line-height:1.55; }
+  .warn { background:#fdecea; border-left-color:#c7514a; }
+  .pill { display:inline-block; background:#fff; border:2px solid var(--line); border-radius:999px; padding:5px 15px; font:700 19px Inter,"Noto Sans Telugu",sans-serif; margin:3px 6px 3px 0; }
+  .deptbar { display:flex; align-items:center; gap:18px; margin-bottom:14px; }
+  .deptbar .ic { width:84px; height:84px; border-radius:24px; background:var(--night); display:flex; align-items:center; justify-content:center; font-size:46px; flex:none; }
+  /* tool cards */
+  .tool { background:#fff; border:2px solid var(--line); border-radius:22px; padding:16px 22px 14px; margin-bottom:14px; display:grid; grid-template-columns:70px 1fr; gap:6px 16px; }
+  .tool .no { grid-row:span 4; width:70px; height:70px; border-radius:20px; background:var(--orange); color:#fff; font:900 30px Inter,sans-serif; display:flex; align-items:center; justify-content:center; }
+  .tool .nm { font:900 30px Inter,sans-serif; }
+  .tool .what { font-size:22px; line-height:1.5; }
+  .tool .io { font:700 19px Inter,"Noto Sans Telugu",sans-serif; color:var(--blue); }
+  .tool .meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font:600 17px Inter,"Noto Sans Telugu",sans-serif; color:var(--muted); }
+  .tool .link { font:600 17px "JetBrains Mono",monospace; color:var(--green); background:#eef6f1; border-radius:10px; padding:3px 10px; }
+  .need { background:#f6efe6; border-radius:10px; padding:3px 10px; }
+  .paid { background:#fdecea; color:#a3392f; border-radius:10px; padding:3px 10px; }
+  .free { background:#eaf6ec; color:#2f7d43; border-radius:10px; padding:3px 10px; }
+  /* cover */
+  .cover { background:linear-gradient(170deg,#16202b 0%,#1f3146 52%,#fdf4ea 52.2%); padding:0; }
+  .cover .t { position:absolute; left:84px; top:130px; width:540px; color:#fff; }
+  .cover h1 { font-size:76px; font-weight:800; line-height:1.2; }
+  .cover h1 em { font-style:normal; color:var(--orange2); }
+  .cover .sub { margin-top:22px; font-size:26px; line-height:1.55; color:#dbe6f0; }
+  .cover .hero { position:absolute; right:60px; top:150px; width:380px; border-radius:30px; overflow:hidden; border:6px solid #fff; box-shadow:0 30px 60px rgba(0,0,0,.35); transform:rotate(3deg); }
+  .cover .hero img { display:block; width:100%; }
+  .cover .flow { position:absolute; left:84px; right:84px; top:860px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; font:800 24px Inter,sans-serif; }
+  .cover .flow span.s { background:#fff; border:2px solid var(--line); border-radius:16px; padding:10px 16px; }
+  .cover .flow span.a { color:var(--orange); }
+  .cover .free17 { position:absolute; left:84px; top:1010px; background:var(--orange); color:#fff; font:900 32px Inter,sans-serif; padding:12px 26px; border-radius:18px; transform:rotate(-2deg); }
+  .cover .who { position:absolute; right:84px; top:1000px; display:flex; gap:14px; }
+  .cover .who img { width:116px; height:116px; object-fit:cover; object-position:top; border-radius:50%; background:#fff; border:5px solid #fff; box-shadow:0 10px 24px rgba(0,0,0,.15); }
+  table.toc { width:100%; border-collapse:separate; border-spacing:0 8px; }
+  table.toc td { background:#fff; padding:12px 16px; font-size:21px; border-top:2px solid var(--line); border-bottom:2px solid var(--line); }
+  table.toc td:first-child { border-left:2px solid var(--line); border-radius:14px 0 0 14px; font:900 24px Inter,sans-serif; color:var(--orange); width:70px; text-align:center; }
+  table.toc td:last-child { border-right:2px solid var(--line); border-radius:0 14px 14px 0; }
+  .cover .t .kicker { margin-bottom:30px; }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <div class="t">
+    <div class="kicker" style="color:var(--orange2)">Free guide · for architects</div>
+    <h1>Claude తో <em>Architecture Studio</em></h1>
+    <div class="sub">17 free GitHub tools. Photo నుంచి plan, 3D, BIM, site study వరకు: ఏ tool ఏం చేస్తుంది, ఎలా connect చేయాలి, అన్నీ ఈ guide లో.</div>
+  </div>
+  <div class="hero"><img src="img/pipeline.jpg"></div>
+  <div class="flow"><span class="s">📷 Photo</span><span class="a">→</span><span class="s">📐 Plan</span><span class="a">→</span><span class="s">🧊 3D</span><span class="a">→</span><span class="s">📄 Drawings</span><span class="a">→</span><span class="s">🏢 BIM</span><span class="a">→</span><span class="s">🌍 Site</span><span class="a">→</span><span class="s">🚶 Walkthrough</span></div>
+  <div class="free17">17 FREE TOOLS · LINKS INSIDE</div>
+  <div class="who"><img src="img/ashok.webp"><img src="img/claude.webp" style="object-position:left center"></div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">01</div></div>
+</section>
+
+<!-- 2 IDEA -->
+<section class="page">
+  <div class="top"><span><b>Architecture Studio</b> Guide</span><span>ఈ guide లో ఏముంది</span></div>
+  <div class="kicker">The idea</div>
+  <h2>ఒక్కో department, ఒక్కో tool</h2>
+  <p>ఒక architecture office లో survey, drafting, 3D, BIM, site అని departments ఉంటాయి. ఈ 17 open-source tools ని <b>Claude Code</b> కి connect చేస్తే, ఆ departments లో repetitive పని Claude చేత చేయించొచ్చు.</p>
+  <div class="grid2" style="margin-top:18px; align-items:start">
+    <div class="shot"><img src="img/pipeline.jpg" style="height:520px"></div>
+    <table class="toc">
+      <tr><td>📷</td><td><b>Survey</b> · photo, video, scan నుంచి 3D</td></tr>
+      <tr><td>📐</td><td><b>Drafting</b> · measured plans, DWG</td></tr>
+      <tr><td>🧊</td><td><b>3D</b> · Blender, SketchUp, FreeCAD</td></tr>
+      <tr><td>🏢</td><td><b>BIM</b> · Revit, IFC files</td></tr>
+      <tr><td>🌍</td><td><b>Site</b> · terrain, sun, climate</td></tr>
+    </table>
+  </div>
+  <div class="tip">ముఖ్యం: tools <b>drafting</b> పని చేస్తాయి. Design decisions, site visit, approvals, client తో మాట్లాడటం మాత్రం మీదే.</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">02</div></div>
+</section>
+
+<!-- 3 BEFORE YOU START -->
+<section class="page">
+  <div class="top"><span><b>Architecture Studio</b> Guide</span><span>మొదలుపెట్టే ముందు</span></div>
+  <div class="kicker">Before you start</div>
+  <h2>మీకు కావాల్సినవి</h2>
+  <ul>
+    <li><b>Claude Code</b> (Claude Pro / Max plan): tools ని install చేసి, connect చేసి, వాడేది ఇదే.</li>
+    <li><b>Computer:</b> Windows / Mac / Linux, Python, Node.js (Claude Code చెప్తుంది ఎలా install చేయాలో).</li>
+    <li><b>Host software</b> (MCP tools కి): ఆ software మీ computer లో ఉండాలి.</li>
+  </ul>
+  <div class="card" style="margin-top:10px">
+    <p style="margin:0 0 8px"><b>Repo free, కానీ software?</b></p>
+    <span class="free">Blender · free</span> <span class="free">FreeCAD · free</span> <span class="paid">SketchUp · paid</span> <span class="paid">AutoCAD · paid</span> <span class="paid">Revit · paid</span>
+    <p class="muted" style="font-size:20px; margin-top:10px">GitHub repos open-source గా free, కానీ కొన్ని tools పనిచేయడానికి paid software license అవసరం.</p>
+  </div>
+  <h3>Safety checklist (ప్రతి repo కి)</h3>
+  <ul>
+    <li>README పూర్తిగా చదవండి, <b>license</b> చూడండి (commercial use allowed ఆ?).</li>
+    <li><b>Last update</b> ఎప్పుడు? చాలా కాలంగా update కాని repos జాగ్రత్త.</li>
+    <li>Client original files మీద కాదు, ఎప్పుడూ <b>copy</b> మీద test చేయండి.</li>
+    <li>Client data, site photos ని public repos / servers కి upload చేయొద్దు.</li>
+  </ul>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">03</div></div>
+</section>
+
+<!-- 4 HOW TO CONNECT -->
+<section class="page">
+  <div class="top"><span><b>Architecture Studio</b> Guide</span><span>Claude Code కి connect చేయడం</span></div>
+  <div class="kicker">Setup</div>
+  <h2>ఒక tool ని Claude Code కి ఎలా connect చేయాలి</h2>
+  <ol>
+    <li>Repo link open చేసి README చదవండి.</li>
+    <li>ఒక కొత్త folder లో Claude Code open చేయండి.</li>
+    <li>కింద prompt paste చేయండి. Claude ప్రతి step చెప్పి, మీ permission అడిగి install చేస్తుంది.</li>
+    <li>MCP tools అయితే, Claude వాటిని <b>MCP server</b> గా add చేస్తుంది. తర్వాత chat లోనే ఆ software ని drive చేయొచ్చు.</li>
+  </ol>
+  <div class="prompt" style="margin-top:16px"><span class="lbl">Prompt · setup any tool</span>
+Read the README of <b>[repo link]</b>.
+1. Tell me in simple words what it does, what it needs (software, GPU, licences) and its licence.
+2. If it is safe and fits my computer, set it up in this folder. Explain each command before you run it.
+3. If it is an MCP server, add it to Claude Code with <b>claude mcp add</b>, using the command from the README.
+4. Run one small test on a sample file (not my client files) and show me the result.</div>
+  <div class="tip">MCP అంటే: Claude కి మీ software (Blender, AutoCAD...) ని control చేసే "plug". Connect అయ్యాక "రెండో floor add చేయి" అని chat లో చెప్తే చాలు.</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">04</div></div>
+</section>
+
+<!-- 5 SURVEY -->
+<section class="page">
+  <div class="top"><span><b>Architecture Studio</b> Guide</span><span>Department 1 · Survey</span></div>
+  <div class="deptbar"><div class="ic">📷</div><div><div class="kicker" style="margin:0">Department 1</div><h2>Survey</h2></div></div>
+  <div class="tool"><div class="no">01</div><div class="nm">OpenHouse 3D</div>
+    <div class="what">Listing / property photos నుంచి walk చేయగలిగే 3D house, walkthrough video.</div>
+    <div class="io">Photos → 3D walkthrough</div>
+    <div class="meta"><a class="link" href="https://github.com/yunfanye/openhouse-3d">github.com/yunfanye/openhouse-3d</a></div></div>
+  <div class="tool"><div class="no">04</div><div class="nm">SpatialLM</div>
+    <div class="what">Room scan / phone video నుంచి walls, doors, windows, furniture ని 3D లో గుర్తిస్తుంది.</div>
+    <div class="io">Scan / video → structured 3D layout</div>
+    <div class="meta"><a class="link" href="https://github.com/manycore-research/SpatialLM">github.com/manycore-research/SpatialLM</a><span class="need">AI model · GPU అవసరం కావచ్చు</span></div></div>
+  <div class="tool"><div class="no">15</div><div class="nm">mesh2cad</div>
+    <div class="what">3D scans (mesh) ని edit చేయగలిగే CAD గా మారుస్తుంది.</div>
+    <div class="io">Scan mesh → editable CAD</div>
+    <div class="meta"><a class="link" href="https://github.com/emirmrkaljevic/mesh2cad">github.com/emirmrkaljevic/mesh2cad</a></div></div>
+  <div class="grid2" style="margin-top:6px"><div class="shot"><img src="img/openhouse.jpg" style="height:250px; object-position:center 14%"></div><div class="shot"><img src="img/spatial.jpg" style="height:250px; object-position:center 14%"></div></div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">05</div></div>
+</section>
+
+<!-- 6 DRAFTING -->
+<section class="page">
+  <div class="top"><span><b>Architecture Studio</b> Guide</span><span>Department 2 · Drafting</span></div>
+  <div class="deptbar"><div class="ic">📐</div><div><div class="kicker" style="margin:0">Department 2</div><h2>Drafting</h2></div></div>
+  <div class="tool"><div class="no">02</div><div class="nm">Roomsmith</div>
+    <div class="what">Room photos నుంచి measured floor plan, photoreal render.</div>
+    <div class="io">Room photos → measured plan</div>
+    <div class="meta"><a class="link" href="https://github.com/Rumeasiyan/roomsmith">github.com/Rumeasiyan/roomsmith</a></div></div>
+  <div class="tool"><div class="no">03</div><div class="nm">ArchLang</div>
+    <div class="what">Floor plan ని code లా రాయడం: rooms, dimensions, doors. Code మారిస్తే plan మారుతుంది.</div>
+    <div class="io">Plan as code → dimensioned plan → 3D</div>
+    <div class="meta"><a class="link" href="https://github.com/ChanMeng666/archlang">github.com/ChanMeng666/archlang</a></div></div>
+  <div class="tool"><div class="no">10</div><div class="nm">AutoCAD MCP</div>
+    <div class="what">Chat నుంచి AutoCAD లో DWG drawings వేయించడం.</div>
+    <div class="io">Chat → DWG plans</div>
+    <div class="meta"><a class="link" href="https://github.com/U-C4N/Autocad-MCP">github.com/U-C4N/Autocad-MCP</a><span class="paid">AutoCAD license</span></div></div>
+  <div class="grid2" style="margin-top:6px"><div class="shot"><img src="img/roomsmith.jpg" style="height:250px; object-position:center 14%"></div><div class="shot"><img src="img/archlang.jpg" style="height:250px; object-position:center 14%"></div></div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">06</div></div>
+</section>
+
+<!-- 7 3D (1/2) -->
+<section class="page">
+  <div class="top"><span><b>Architecture Studio</b> Guide</span><span>Department 3 · 3D modelling</span></div>
+  <div class="deptbar"><div class="ic">🧊</div><div><div class="kicker" style="margin:0">Department 3</div><h2>3D modelling</h2></div></div>
+  <div class="tool"><div class="no">05</div><div class="nm">Pascal Editor</div>
+    <div class="what">మొత్తం building ని 3D లో edit చేయడం, scan నుంచి BIM వరకు.</div>
+    <div class="io">Building → 3D editing</div>
+    <div class="meta"><a class="link" href="https://github.com/pascalorg/editor">github.com/pascalorg/editor</a></div></div>
+  <div class="tool"><div class="no">06</div><div class="nm">3D New Era AI</div>
+    <div class="what">ప్రతి room ని Claude furnish చేయడం: furniture layout suggestions.</div>
+    <div class="io">Empty rooms → furnished rooms</div>
+    <div class="meta"><a class="link" href="https://github.com/leandrodaf/3d-new-era-ai">github.com/leandrodaf/3d-new-era-ai</a></div></div>
+  <div class="tool"><div class="no">07</div><div class="nm">Blender MCP</div>
+    <div class="what">Chat నుంచి Blender లో house model చేయించడం.</div>
+    <div class="io">Chat → Blender model</div>
+    <div class="meta"><a class="link" href="https://github.com/ahujasid/mcp-for-blender">github.com/ahujasid/mcp-for-blender</a><span class="free">Blender · free</span></div></div>
+  <div class="tool"><div class="no">08</div><div class="nm">Blender Skills</div>
+    <div class="what">94 pro Blender workflows, Claude కి ready-made skills గా.</div>
+    <div class="io">Skills → faster Blender work</div>
+    <div class="meta"><a class="link" href="https://github.com/arjun988/blender-skills">github.com/arjun988/blender-skills</a><span class="free">Blender · free</span></div></div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">07</div></div>
+</section>
+
+<!-- 8 3D (2/2) -->
+<section class="page">
+  <div class="top"><span><b>Architecture Studio</b> Guide</span><span>Department 3 · 3D modelling</span></div>
+  <div class="kicker">Department 3 · continued</div>
+  <h2>Chat నుంచి మీ software</h2>
+  <div class="tool" style="margin-top:14px"><div class="no">09</div><div class="nm">SketchUp MCP</div>
+    <div class="what">Chat నుంచి SketchUp ని drive చేయడం.</div>
+    <div class="io">Chat → SketchUp model</div>
+    <div class="meta"><a class="link" href="https://github.com/mhyrr/sketchup-mcp">github.com/mhyrr/sketchup-mcp</a><span class="paid">SketchUp license</span></div></div>
+  <div class="tool"><div class="no">11</div><div class="nm">FreeCAD MCP</div>
+    <div class="what">Parametric parts, details: chat నుంచి FreeCAD లో.</div>
+    <div class="io">Chat → parametric CAD</div>
+    <div class="meta"><a class="link" href="https://github.com/neka-nat/freecad-mcp">github.com/neka-nat/freecad-mcp</a><span class="free">FreeCAD · free</span></div></div>
+  <div class="shot" style="margin-top:8px"><img src="img/mcp.jpg" style="height:440px; object-position:center 13%"></div>
+  <div class="cap">Illustration: Claude, MCP ద్వారా Blender, SketchUp, AutoCAD, FreeCAD తో మాట్లాడుతుంది</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">08</div></div>
+</section>
+
+<!-- 9 BIM -->
+<section class="page">
+  <div class="top"><span><b>Architecture Studio</b> Guide</span><span>Department 4 · BIM</span></div>
+  <div class="deptbar"><div class="ic">🏢</div><div><div class="kicker" style="margin:0">Department 4</div><h2>BIM</h2></div></div>
+  <div class="tool"><div class="no">12</div><div class="nm">BIMwright</div>
+    <div class="what">Revit models ని query చేయడం, edit చేయడం: "ఈ floor లో ఎన్ని doors?" అని అడగొచ్చు.</div>
+    <div class="io">Chat → Revit model</div>
+    <div class="meta"><a class="link" href="https://github.com/bimwright/rvt-mcp">github.com/bimwright/rvt-mcp</a><span class="paid">Revit license</span></div></div>
+  <div class="tool"><div class="no">13</div><div class="nm">IFC-Lite</div>
+    <div class="what">BIM (IFC) files ని open చేసి check చేయడం.</div>
+    <div class="io">.ifc → check / inspect</div>
+    <div class="meta"><a class="link" href="https://github.com/LTplus-AG/ifc-lite">github.com/LTplus-AG/ifc-lite</a></div></div>
+  <div class="tool"><div class="no">14</div><div class="nm">OpenConstructionDesign</div>
+    <div class="what">AI drive చేయగలిగే CAD-BIM toolkit.</div>
+    <div class="io">AI → CAD / BIM</div>
+    <div class="meta"><a class="link" href="https://github.com/datadrivenconstruction/OpenConstructionDesign">github.com/datadrivenconstruction/OpenConstructionDesign</a></div></div>
+  <div class="shot" style="margin-top:6px"><img src="img/bim.jpg" style="height:250px; object-position:center 14%"></div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">09</div></div>
+</section>
+
+<!-- 10 SITE -->
+<section class="page">
+  <div class="top"><span><b>Architecture Studio</b> Guide</span><span>Department 5 · Site</span></div>
+  <div class="deptbar"><div class="ic">🌍</div><div><div class="kicker" style="margin:0">Department 5</div><h2>Site</h2></div></div>
+  <div class="tool"><div class="no">16</div><div class="nm">BlenderGIS</div>
+    <div class="what">Maps నుంచి real site terrain (contours, elevation) Blender లోకి తెస్తుంది.</div>
+    <div class="io">Map → site terrain</div>
+    <div class="meta"><a class="link" href="https://github.com/domlysz/BlenderGIS">github.com/domlysz/BlenderGIS</a><span class="free">Blender add-on</span></div></div>
+  <div class="tool"><div class="no">17</div><div class="nm">Ladybug</div>
+    <div class="what">Sun path, shadows, climate data studies: orientation, shading decisions కి.</div>
+    <div class="io">Weather data → sun &amp; climate study</div>
+    <div class="meta"><a class="link" href="https://github.com/ladybug-tools/ladybug">github.com/ladybug-tools/ladybug</a><span class="need">Python library</span></div></div>
+  <div class="shot" style="margin-top:10px"><img src="img/site.jpg" style="height:520px; object-position:center 13%"></div>
+  <div class="cap">Illustration: terrain → house → sun path</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">10</div></div>
+</section>
+
+<!-- 11 WORKFLOW -->
+<section class="page">
+  <div class="top"><span><b>Architecture Studio</b> Guide</span><span>Sample project</span></div>
+  <div class="kicker">Example workflow</div>
+  <h2>2BHK renovation: మొదటి నుంచి చివరి వరకు</h2>
+  <table class="toc" style="margin-top:12px">
+    <tr><td>1</td><td><b>Site photos, phone video</b> → SpatialLM / Roomsmith తో existing plan</td></tr>
+    <tr><td>2</td><td><b>Measure check</b> → site లో 3-4 key dimensions మీరే tape తో confirm</td></tr>
+    <tr><td>3</td><td><b>New layout</b> → ArchLang లో plan code edit: walls, doors move</td></tr>
+    <tr><td>4</td><td><b>3D</b> → Blender / SketchUp MCP తో model, 3D New Era AI తో furniture</td></tr>
+    <tr><td>5</td><td><b>Sun study</b> → Ladybug తో windows, shading check</td></tr>
+    <tr><td>6</td><td><b>Drawings</b> → AutoCAD MCP తో DWG, BIM అయితే IFC-Lite check</td></tr>
+    <tr><td>7</td><td><b>Client presentation</b> → walkthrough video</td></tr>
+  </table>
+  <div class="tip">ప్రతి step లో output ని మీరే check చేయండి. AI measurements, structural details ని blindly trust చేయొద్దు.</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">11</div></div>
+</section>
+
+<!-- 12 PROMPTS -->
+<section class="page">
+  <div class="top"><span><b>Architecture Studio</b> Guide</span><span>Prompt pack</span></div>
+  <div class="kicker">Copy &amp; paste</div>
+  <h2>Claude Code prompts</h2>
+  <div class="prompt" style="margin-top:12px"><span class="lbl">Plan from photos</span>
+Using Roomsmith (already set up), turn the photos in <b>./site-photos</b> into a measured floor plan. Mark every dimension you are not sure about in red, so I can measure it on site.</div>
+  <div class="prompt" style="margin-top:12px"><span class="lbl">Edit the plan as code</span>
+Open <b>plan.archlang</b>. Move the kitchen door 600 mm towards the living room and widen the bedroom window to 1500 mm. Show me the plan before and after.</div>
+  <div class="prompt" style="margin-top:12px"><span class="lbl">Model in Blender</span>
+Using the Blender MCP, build a simple 3D model from <b>plan.archlang</b>: walls 3 m high, 230 mm thick, doors and windows as openings. Then add a second floor with a 1.2 m balcony on the south side.</div>
+  <div class="prompt" style="margin-top:12px"><span class="lbl">Sun study</span>
+Using Ladybug, make a sun-path study for this site (<b>[city]</b>) for 21 June and 21 December, and tell me which windows get direct afternoon sun.</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">12</div></div>
+</section>
+
+<!-- 13 LIMITS -->
+<section class="page">
+  <div class="top"><span><b>Architecture Studio</b> Guide</span><span>Limits &amp; responsibility</span></div>
+  <div class="kicker">Be careful</div>
+  <h2>ఇవి గుర్తుంచుకోండి</h2>
+  <div class="tip warn" style="margin-top:14px"><b>Measurements:</b> photos / video నుంచి వచ్చే dimensions approximate. Construction drawings కి site measurement తప్పనిసరి.</div>
+  <div class="tip warn"><b>Codes &amp; approvals:</b> building bye-laws, NBC, structural design: licensed professionals మాత్రమే sign చేయాలి. AI output ని మీ responsibility తో check చేయండి.</div>
+  <div class="tip warn"><b>Licences:</b> ప్రతి repo license చూడండి. Paid software (Revit, AutoCAD, SketchUp) licence terms కూడా పాటించాలి.</div>
+  <div class="tip warn"><b>Client data:</b> client plans, photos, personal details ని public tools, unknown servers కి పంపొద్దు.</div>
+  <div class="tip warn"><b>New projects:</b> ఈ repos లో చాలా కొత్తవి. Bugs ఉండొచ్చు, మారొచ్చు. ముందు చిన్న test project తో మొదలుపెట్టండి.</div>
+  <p class="muted" style="margin-top:20px; font-size:19px">Tool list source: @HoodieFade_ post on X. Descriptions ఆ post ఆధారంగా; ప్రతి tool ని దాని README లో confirm చేసుకోండి.</p>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">13</div></div>
+</section>
+
+<!-- 14 ALL LINKS -->
+<section class="page">
+  <div class="top"><span><b>Architecture Studio</b> Guide</span><span>All 17 links</span></div>
+  <div class="kicker">Quick list</div>
+  <h2>17 tools: ఒకే page లో</h2>
+  <div style="columns:2; column-gap:24px; margin-top:12px; font:600 18.5px/1.45 Inter,sans-serif">
+    <p style="margin:0 0 10px"><b>01 OpenHouse 3D</b><br><a class="link" style="font-size:15px" href="https://github.com/yunfanye/openhouse-3d">yunfanye/openhouse-3d</a></p>
+    <p style="margin:0 0 10px"><b>02 Roomsmith</b><br><a class="link" style="font-size:15px" href="https://github.com/Rumeasiyan/roomsmith">Rumeasiyan/roomsmith</a></p>
+    <p style="margin:0 0 10px"><b>03 ArchLang</b><br><a class="link" style="font-size:15px" href="https://github.com/ChanMeng666/archlang">ChanMeng666/archlang</a></p>
+    <p style="margin:0 0 10px"><b>04 SpatialLM</b><br><a class="link" style="font-size:15px" href="https://github.com/manycore-research/SpatialLM">manycore-research/SpatialLM</a></p>
+    <p style="margin:0 0 10px"><b>05 Pascal Editor</b><br><a class="link" style="font-size:15px" href="https://github.com/pascalorg/editor">pascalorg/editor</a></p>
+    <p style="margin:0 0 10px"><b>06 3D New Era AI</b><br><a class="link" style="font-size:15px" href="https://github.com/leandrodaf/3d-new-era-ai">leandrodaf/3d-new-era-ai</a></p>
+    <p style="margin:0 0 10px"><b>07 Blender MCP</b><br><a class="link" style="font-size:15px" href="https://github.com/ahujasid/mcp-for-blender">ahujasid/mcp-for-blender</a></p>
+    <p style="margin:0 0 10px"><b>08 Blender Skills</b><br><a class="link" style="font-size:15px" href="https://github.com/arjun988/blender-skills">arjun988/blender-skills</a></p>
+    <p style="margin:0 0 10px"><b>09 SketchUp MCP</b><br><a class="link" style="font-size:15px" href="https://github.com/mhyrr/sketchup-mcp">mhyrr/sketchup-mcp</a></p>
+    <p style="margin:0 0 10px"><b>10 AutoCAD MCP</b><br><a class="link" style="font-size:15px" href="https://github.com/U-C4N/Autocad-MCP">U-C4N/Autocad-MCP</a></p>
+    <p style="margin:0 0 10px"><b>11 FreeCAD MCP</b><br><a class="link" style="font-size:15px" href="https://github.com/neka-nat/freecad-mcp">neka-nat/freecad-mcp</a></p>
+    <p style="margin:0 0 10px"><b>12 BIMwright</b><br><a class="link" style="font-size:15px" href="https://github.com/bimwright/rvt-mcp">bimwright/rvt-mcp</a></p>
+    <p style="margin:0 0 10px"><b>13 IFC-Lite</b><br><a class="link" style="font-size:15px" href="https://github.com/LTplus-AG/ifc-lite">LTplus-AG/ifc-lite</a></p>
+    <p style="margin:0 0 10px"><b>14 OpenConstructionDesign</b><br><a class="link" style="font-size:15px" href="https://github.com/datadrivenconstruction/OpenConstructionDesign">datadrivenconstruction/OpenConstructionDesign</a></p>
+    <p style="margin:0 0 10px"><b>15 mesh2cad</b><br><a class="link" style="font-size:15px" href="https://github.com/emirmrkaljevic/mesh2cad">emirmrkaljevic/mesh2cad</a></p>
+    <p style="margin:0 0 10px"><b>16 BlenderGIS</b><br><a class="link" style="font-size:15px" href="https://github.com/domlysz/BlenderGIS">domlysz/BlenderGIS</a></p>
+    <p style="margin:0 0 10px"><b>17 Ladybug</b><br><a class="link" style="font-size:15px" href="https://github.com/ladybug-tools/ladybug">ladybug-tools/ladybug</a></p>
+  </div>
+  <p class="muted" style="font-size:18px">అన్ని links: github.com/… · PDF లో links ని tap చేస్తే open అవుతాయి.</p>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">14</div></div>
+</section>
+
+<!-- 15 BACK -->
+<section class="page" style="background:linear-gradient(180deg,#fdf4ea 0%,#ffe2c4 100%)">
+  <div class="top"><span><b>Architecture Studio</b> Guide</span><span>మీ turn</span></div>
+  <div style="text-align:center; margin-top:30px">
+    <div class="kicker">Your turn</div>
+    <h2 style="font-size:66px">Studio tools చేస్తాయి.<br>Design మాత్రం మీదే! 🏢</h2>
+    <p style="font-size:26px; max-width:840px; margin:18px auto">ఒక tool తో మొదలుపెట్టండి. మీ first result ని reel లో share చేసి నన్ను tag చేయండి.</p>
+  </div>
+  <div style="display:flex; justify-content:center; gap:30px; margin-top:30px">
+    <div class="card" style="text-align:center; width:420px"><img src="img/ashok.webp" style="width:210px; height:210px; object-fit:cover; object-position:top; border-radius:50%; background:#f3e9de"><h3 style="margin-top:14px">@ashokkumar.ai</h3><p class="muted" style="font-size:21px">AI tools · తెలుగు లో how-tos</p></div>
+    <div class="card" style="text-align:center; width:420px"><img src="img/sheet.webp" style="width:210px; height:210px; object-fit:cover; object-position:52% top; border-radius:50%; background:#f3e9de"><h3 style="margin-top:14px">@ashokchandravamshi</h3><p class="muted" style="font-size:21px">Cinema · Learn Filmmaking with Claude</p></div>
+  </div>
+  <div class="tip" style="max-width:860px; margin:36px auto 0; text-align:center">Architect / interior designer / civil engineer friend కి ఈ guide share చేయండి. 📌</div>
+  <div class="foot"><div class="h"><span><i class="ig"></i>@ashokkumar.ai</span><span><i class="ig"></i>@ashokchandravamshi</span></div><div class="n">15</div></div>
+</section>
+
+</body>
+</html>
