@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:{{BG}};--ink:#eef5f0;--dim:#a3b3aa;--acc:{{ACCENT}};--line:#1f2a24}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:28px 0 14px}
+h1{font:400 clamp(32px,5vw,52px)/1.1 "Instrument Serif","Noto Sans Telugu",serif;margin:0;text-wrap:balance}
+h1 i{color:var(--acc)}
+header p{margin:8px 0 0;color:var(--dim);max-width:62ch}
+.stage{position:relative;height:min(78vh,880px);min-height:440px;border:1px solid var(--line);background:#000;touch-action:none;cursor:crosshair}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{position:absolute;left:0;right:0;bottom:18px;text-align:center;font:italic 22px "Instrument Serif","Noto Sans Telugu",serif;color:#fff;text-shadow:0 0 18px var(--acc);pointer-events:none;transition:opacity .6s}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:16px 0 8px}
+button,.file{position:relative;font:500 15px Inter,"Noto Sans Telugu",sans-serif;color:var(--bg);background:var(--acc);border:0;padding:0 18px;height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button.ghost,.file.ghost{background:transparent;color:var(--ink);border:1px solid #34463b}
+button:focus-visible,.file:focus-within,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+label.sl{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:14px}
+input[type=range]{accent-color:var(--acc);width:130px;height:44px}
+.note{color:var(--dim);font-size:14px;margin:0 0 8px}
+section{padding:34px 0;border-top:1px solid var(--line);margin-top:26px}
+h2{font:400 34px/1.15 "Instrument Serif","Noto Sans Telugu",serif;margin:0 0 18px}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+ol li{border-left:1px solid #34463b;padding:2px 0 2px 16px}
+ol b{display:block;font:400 22px/1.2 "Instrument Serif","Noto Sans Telugu",serif;color:var(--acc);margin-bottom:4px}
+ol span{color:var(--dim);font-size:15px}
+pre{background:#0c120f;border:1px solid var(--line);padding:16px;margin:0;font:14px/1.6 "JetBrains Mono",monospace;color:#dcefe4;white-space:pre-wrap;overflow-x:auto}
+.copyrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+footer{padding:26px 0 40px;color:var(--dim);font-size:14px}
+.hide{display:none}
+@media(max-width:600px){.stage{height:70vh}input[type=range]{width:100px}}
+@media(prefers-reduced-motion:reduce){.hint{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>{{HEADLINE}}</h1>
+  <p>{{SUBTITLE}}</p>
+</header>
+<div class="stage" id="stage"><div class="load" id="load">{{L_LOADING}}</div><div class="hint" id="hint">{{L_HINT}}</div></div>
+<div class="ctrl">
+  <label class="file">{{L_PHOTO}}<input type="file" id="fPhoto" accept="image/*"></label>
+  <label class="file ghost">{{L_DEPTH}}<input type="file" id="fDepth" accept="image/*"></label>
+  <button class="ghost" id="bAuto">{{L_AUTO}}</button>
+  <button class="ghost" id="bReset">{{L_RESET}}</button>
+  <label class="sl">{{L_WIND}} <input type="range" id="rWind" min="0.3" max="2" step="0.05" value="1"></label>
+  <label class="sl">{{L_POINTS}} <input type="range" id="rDense" min="0" max="2" step="1" value="1"></label>
+</div>
+<p class="note" id="note">{{L_NOTE}}</p>
+
+<section class="{{STEPS_CLASS}}">
+  <h2>{{L_STEPS_TITLE}}</h2>
+  <ol>{{STEPS_HTML}}</ol>
+</section>
+
+<section class="{{PROMPT_CLASS}}">
+  <div class="copyrow"><h2 style="margin:0">{{L_PROMPT_TITLE}}</h2><button id="bCopy">{{L_COPY}}</button></div>
+  <pre id="prompt">{{PROMPT}}</pre>
+  <p class="note" style="margin-top:10px">{{PROMPT_NOTE}}</p>
+</section>
+<footer>{{FOOTER}}</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const C_SRC = "{{COLOR_SRC}}";
+const D_SRC = "{{DEPTH_SRC}}"; // empty = guess depth from the photo
+const TXT = {{TXT_JSON}};
+const stage = document.getElementById('stage'), hint = document.getElementById('hint'), load = document.getElementById('load');
+const DENSE = [[270, 480], [450, 800], [720, 1280]];
+const FOV = 70, T0 = Math.tan(FOV * Math.PI / 360), DN = 1.6, DF = 42, GAM = 1.7;
+const GLOW = new THREE.Color("{{ACCENT}}");
+let renderer, scene, camera, pts, mat, W = 1, H = 1, colImg = null, depImg = null, invert = {{DEPTH_INVERT}}, dens = 1;
+const NB = 32, bursts = []; let bi = 0, auto = false, autoT = 0;
+
+const NOISE = `
+vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 permute(vec4 x){return mod289(((x*34.0)+10.0)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+float snoise(vec3 v, out vec3 gradient){
+  const vec2 C=vec2(1.0/6.0,1.0/3.0); const vec4 D=vec4(0.0,0.5,1.0,2.0);
+  vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy; i=mod289(i);
+  vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+  float n_=0.142857142857; vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.0*floor(p*ns.z*ns.z); vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_);
+  vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.0-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw); vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0; vec4 sh=-step(h,vec4(0.0));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3))); p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
+  vec4 m=max(0.5-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); vec4 m2=m*m; vec4 m4=m2*m2;
+  vec4 pdotx=vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)); vec4 temp=m2*m*pdotx;
+  gradient=-8.0*(temp.x*x0+temp.y*x1+temp.z*x2+temp.w*x3); gradient+=m4.x*p0+m4.y*p1+m4.z*p2+m4.w*p3; gradient*=105.0;
+  return 105.0*dot(m4,pdotx);
+}
+vec3 curl(vec3 p){ vec3 g1,g2; snoise(p,g1); snoise(p+vec3(31.41,17.73,-9.27),g2); return cross(g1,g2); }
+float env(float age, float rise, float hold, float settle){ return smoothstep(0.0,rise,age)*(1.0-smoothstep(hold,hold+settle,age)); }`;
+const VS = `attribute vec3 color; attribute float rnd;
+varying vec3 vC; varying float vG;
+uniform float uT, uProj, uPix, uWind; uniform vec3 uGlow; uniform vec4 uB[${NB}];
+${NOISE}
+void main(){
+  vec3 p0=position; float D=-p0.z; float A=0.0, age=0.0, hot=0.0;
+  for(int k=0;k<${NB};k++){ vec4 b=uB[k]; float ag=uT-b.w; if(ag<0.0||ag>5.0) continue;
+    vec3 d=p0-b.xyz; d.y/=2.2; float infl=exp(-dot(d,d)/0.55);
+    float a=infl*env(ag,0.15,0.9,1.8)*uWind; if(a>A){A=a; age=ag;} hot=max(hot,infl*exp(-ag*3.0)); }
+  vec3 p=p0;
+  if(A>0.002){ float len=A*(1.0+2.6*smoothstep(0.0,1.5,age))*(0.6+0.8*rnd);
+    for(int k=0;k<5;k++){ vec3 c=curl(p*0.32+vec3(0.0,0.0,uT*0.18)); p+=(c/(length(c)+0.35)+vec3(0.0,0.45,0.0))*(len/5.0); } }
+  vec4 mv=modelViewMatrix*vec4(p,1.0); gl_Position=projectionMatrix*mv;
+  gl_PointSize=clamp(D*uPix*uProj/max(-mv.z,0.05)*1.4*(1.0+0.5*A),0.7,40.0);
+  float l=dot(color,vec3(0.299,0.587,0.114));
+  vec3 c=mix(color, uGlow*max(l*2.2,0.35), clamp(A*0.55,0.0,0.6)); c=mix(c,vec3(1.0,1.0,0.9),clamp(hot*1.2,0.0,1.0));
+  vC=c; vG=clamp(A*1.6+hot,0.0,1.0);
+}`;
+const FS = `varying vec3 vC; varying float vG;
+void main(){ float r=length(gl_PointCoord-0.5); float m=mix(1.0,smoothstep(0.5,0.15,r),vG); if(m<0.02) discard;
+  float a=m*(1.0-0.55*vG); gl_FragColor=vec4(vC*(1.0+vG*0.6)*a, a*(1.0-vG)); }`;
+
+const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+const pix = (img, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; };
+const unproject = (u, v, d) => { const D = DN + (DF - DN) * Math.pow(d, GAM); return [(u * 2 - 1) * T0 * (W / H) * D, (v * 2 - 1) * T0 * D, -D]; };
+
+function guessDepth(col, gw, gh) { // no depth map: bottom = near, dark = far
+  const out = new Float32Array(gw * gh);
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { const i = y * gw + x, k = i * 4;
+    const l = (col[k] * 0.3 + col[k + 1] * 0.59 + col[k + 2] * 0.11) / 255; out[i] = Math.min(1, Math.max(0, 0.7 * (1 - y / gh) + 0.3 * (1 - l))); }
+  return out;
+}
+function build() {
+  const [bw, bh] = DENSE[dens]; const n0 = bw * bh, ar = W / H;
+  const gh = Math.round(Math.sqrt(n0 / ar)), gw = Math.round(gh * ar); // keep point count, follow photo shape
+  const col = pix(colImg, gw, gh), n = gw * gh;
+  let far;
+  if (depImg) { const d = pix(depImg, gw, gh); far = new Float32Array(n); for (let i = 0; i < n; i++) { const v = d[i * 4] / 255; far[i] = invert ? 1 - v : v; } }
+  else far = guessDepth(col, gw, gh);
+  const order = new Uint32Array(n); for (let i = 0; i < n; i++) order[i] = i;
+  order.sort((a, b) => far[b] - far[a]);
+  const pos = new Float32Array(n * 3), rgb = new Float32Array(n * 3), rnd = new Float32Array(n);
+  for (let j = 0; j < n; j++) { const i = order[j], x = i % gw, y = (i / gw) | 0;
+    pos.set(unproject((x + 0.5) / gw, 1 - (y + 0.5) / gh, far[i]), j * 3);
+    rgb[j * 3] = col[i * 4] / 255; rgb[j * 3 + 1] = col[i * 4 + 1] / 255; rgb[j * 3 + 2] = col[i * 4 + 2] / 255; rnd[j] = Math.random(); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(rgb, 3)); g.setAttribute('rnd', new THREE.BufferAttribute(rnd, 1));
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, -20), 1e4);
+  if (pts) { scene.remove(pts); pts.geometry.dispose(); }
+  mat.uniforms.uPix.value = 2 * T0 / gh;
+  pts = new THREE.Points(g, mat); pts.frustumCulled = false; scene.add(pts);
+  window.__depth = (u, v) => { const x = Math.min(gw - 1, Math.max(0, Math.round(u * gw))), y = Math.min(gh - 1, Math.max(0, Math.round((1 - v) * gh))); return far[y * gw + x]; };
+}
+function size() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); }
+function fitCamera() { // show the whole picture inside the stage
+  const r = stage.getBoundingClientRect(), a = r.width / r.height, ia = W / H;
+  camera.aspect = a; camera.fov = a > ia ? FOV : 2 * Math.atan(T0 * ia / a) * 180 / Math.PI; camera.updateProjectionMatrix();
+  mat.uniforms.uProj.value = r.height * renderer.getPixelRatio() / (2 * Math.tan(camera.fov * Math.PI / 360));
+}
+function walk(u, v) {
+  const d = window.__depth ? window.__depth(u, v) : 0.3, p = unproject(u, v, d);
+  bursts[bi % NB] = new THREE.Vector4(p[0], p[1] + 0.3, p[2], clock.getElapsedTime()); bi++;
+  mat.uniforms.uB.value = Array.from({ length: NB }, (_, i) => bursts[i] || new THREE.Vector4(0, 0, 0, -99));
+}
+let last = 0;
+function onMove(e) {
+  const r = stage.getBoundingClientRect(), now = performance.now(); if (now - last < 45) return; last = now;
+  let u = (e.clientX - r.left) / r.width, v = 1 - (e.clientY - r.top) / r.height;
+  const a = r.width / r.height, ia = W / H; if (a > ia) u = 0.5 + (u - 0.5) * a / ia; else v = 0.5 + (v - 0.5) * ia / a; // stage -> picture
+  walk(Math.min(1, Math.max(0, u)), Math.min(1, Math.max(0, v))); hint.style.opacity = 0;
+}
+const clock = new THREE.Clock();
+function tick() {
+  const t = clock.getElapsedTime(); mat.uniforms.uT.value = t;
+  if (auto) { autoT += 0.016; const s = (autoT * 0.18) % 1; if (Math.floor(autoT * 22) !== Math.floor((autoT - 0.016) * 22)) walk(0.42 + s * 0.24 + Math.sin(autoT * 3) * 0.02, 0.2 + s * 0.3); }
+  camera.position.set(Math.sin(t * 0.3) * 0.06, Math.sin(t * 0.21) * 0.04, -0.2); camera.lookAt(0, 0, -12);
+  renderer.render(scene, camera); requestAnimationFrame(tick);
+}
+async function loadDefault() {
+  colImg = await loadImg(C_SRC); depImg = D_SRC ? await loadImg(D_SRC) : null; invert = {{DEPTH_INVERT}};
+  W = colImg.naturalWidth; H = colImg.naturalHeight;
+}
+async function init() {
+  await loadDefault();
+  renderer = new THREE.WebGLRenderer({ antialias: false }); renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.setClearColor(0x000000, 1);
+  stage.appendChild(renderer.domElement); scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(FOV, 1, 0.05, 500);
+  mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, transparent: true, depthTest: false, depthWrite: false,
+    blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+    uniforms: { uT: { value: 0 }, uProj: { value: 800 }, uPix: { value: 0.001 }, uWind: { value: 1 }, uGlow: { value: new THREE.Vector3(GLOW.r, GLOW.g, GLOW.b) }, uB: { value: Array.from({ length: NB }, () => new THREE.Vector4(0, 0, 0, -99)) } } });
+  size(); build(); fitCamera(); load.remove();
+  new ResizeObserver(() => { size(); fitCamera(); }).observe(stage);
+  stage.addEventListener('pointermove', onMove); stage.addEventListener('pointerdown', onMove);
+  auto = true; setTimeout(() => { auto = false; }, 5200);
+  tick();
+}
+const note = document.getElementById('note');
+const fileImg = (f) => loadImg(URL.createObjectURL(f));
+document.getElementById('fPhoto').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return;
+  colImg = await fileImg(f); W = colImg.naturalWidth; H = colImg.naturalHeight; depImg = null; invert = false; build(); fitCamera(); note.textContent = TXT.photoLoaded; });
+document.getElementById('fDepth').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return;
+  depImg = await fileImg(f); const d = pix(depImg, 32, 56); let top = 0, bot = 0; for (let x = 0; x < 32; x++) { top += d[x * 4]; bot += d[(55 * 32 + x) * 4]; }
+  invert = bot > top; build(); // bottom of frame is usually near: flip maps drawn white = near
+  note.textContent = invert ? TXT.depthFlipped : TXT.depthLoaded; });
+document.getElementById('bAuto').addEventListener('click', () => { auto = !auto; autoT = 0; });
+document.getElementById('bReset').addEventListener('click', async () => { await loadDefault(); build(); fitCamera(); });
+document.getElementById('rWind').addEventListener('input', (e) => { mat.uniforms.uWind.value = +e.target.value; });
+document.getElementById('rDense').addEventListener('input', (e) => { dens = +e.target.value; build(); });
+const bCopy = document.getElementById('bCopy');
+if (bCopy) bCopy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(document.getElementById('prompt').textContent); bCopy.textContent = TXT.copied; } catch { bCopy.textContent = TXT.copyFail; } setTimeout(() => bCopy.textContent = TXT.copy, 1800); });
+init().catch(() => { load.textContent = TXT.noWebgl; });
+}
+</script>
+</body>
+</html>
