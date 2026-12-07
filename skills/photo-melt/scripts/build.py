@@ -50,7 +50,8 @@ DEFAULTS = {
     "prompt_note": "",
     "footer": "",
     "depth_white_is_near": None,
-    "plate": 0.55,
+    "plate": 1.5,
+    "plate_tint": 0.45,
 }
 
 
@@ -128,6 +129,7 @@ def main():
         "TXT_JSON": json.dumps(txt, ensure_ascii=False),
         "DEPTH_INVERT": "true" if invert else "false",
         "PLATE": str(cfg["plate"]),
+        "PLATE_TINT": str(cfg["plate_tint"]),
         "COLOR_SRC": data_url(a.photo),
         "DEPTH_SRC": data_url(a.depth) if a.depth else "",
         "MASK_SRC": data_url(a.mask) if a.mask else "",

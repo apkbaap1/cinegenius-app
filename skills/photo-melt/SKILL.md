@@ -36,7 +36,8 @@ Files in this skill:
      "prompt_note": "Model · ratio · resolution",
      "footer": "…handle or credit…",
      "depth_white_is_near": null,
-     "plate": 0.55
+     "plate": 1.5,
+     "plate_tint": 0.45
    }
    ```
    - `headline` may contain one `<i>…</i>`: that word is shown in the accent colour.
@@ -73,7 +74,7 @@ Files in this skill:
 
 ## Gotchas
 
-- A photo has only one layer, so a point that flies away leaves a hole with nothing behind it. The page fills holes with a blurred, dimmed copy of the photo behind the points. `plate` sets its brightness (0.55 default; lower = darker holes, 0 = black).
+- A photo has only one layer, so a point that flies away leaves a hole with nothing behind it. The page fills holes with a glow: a blurred, brightened copy of the photo behind the points, washed with the accent colour. `plate` sets its brightness (1.5 default glow; 0.5 = soft haze; 0 = black holes) and `plate_tint` how strongly the accent colour shines through (0 to 1).
 - The photo's real proportions are used, so landscape posters work. Fit is "contain": the whole picture shows, with black bars if needed.
 - A depth map with a different aspect ratio from the photo gets stretched. Make both from the same image.
 - Only use photos the user has the right to use. For actors' stills and posters, a credit line in `footer` is a good idea.

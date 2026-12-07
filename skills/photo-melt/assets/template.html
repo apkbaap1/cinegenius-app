@@ -17,7 +17,9 @@ h1 i{color:var(--acc)}
 header p{margin:8px 0 0;color:var(--dim);max-width:62ch}
 .stage{position:relative;height:min(78vh,880px);min-height:440px;border:1px solid var(--line);background:#000;touch-action:none;cursor:crosshair}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.plate{position:absolute;inset:0;background:center/contain no-repeat;filter:blur(10px) brightness({{PLATE}}) saturate(1.15);transform:scale(1.03);opacity:0;transition:opacity .8s}
+.platebox{position:absolute;overflow:hidden}
+.plate{position:absolute;inset:0;background:center/contain no-repeat;filter:blur(16px) brightness({{PLATE}}) saturate(1.4);transform:scale(1.08);opacity:0;transition:opacity .8s}
+.plate::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,var(--acc),transparent 75%);mix-blend-mode:screen;opacity:{{PLATE_TINT}}}
 .stage{overflow:hidden}
 .hint{position:absolute;left:0;right:0;bottom:18px;text-align:center;font:italic 22px "Instrument Serif","Noto Sans Telugu",serif;color:#fff;text-shadow:0 0 18px var(--acc);pointer-events:none;transition:opacity .6s}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
@@ -49,7 +51,7 @@ footer{padding:26px 0 40px;color:var(--dim);font-size:14px}
   <h1>{{HEADLINE}}</h1>
   <p>{{SUBTITLE}}</p>
 </header>
-<div class="stage" id="stage"><div class="plate" id="plate"></div><div class="load" id="load">{{L_LOADING}}</div><div class="hint" id="hint">{{L_HINT}}</div></div>
+<div class="stage" id="stage"><div class="platebox" id="platebox"><div class="plate" id="plate"></div></div><div class="load" id="load">{{L_LOADING}}</div><div class="hint" id="hint">{{L_HINT}}</div></div>
 <div class="ctrl">
   <label class="file">{{L_PHOTO}}<input type="file" id="fPhoto" accept="image/*"></label>
   <label class="file ghost">{{L_DEPTH}}<input type="file" id="fDepth" accept="image/*"></label>
@@ -80,7 +82,7 @@ const C_SRC = "{{COLOR_SRC}}";
 const D_SRC = "{{DEPTH_SRC}}"; // empty = guess depth from the photo
 const K_SRC = "{{MASK_SRC}}"; // protect mask, white = never moves; empty = none
 const TXT = {{TXT_JSON}};
-const plate = document.getElementById('plate'), stage = document.getElementById('stage'), hint = document.getElementById('hint'), load = document.getElementById('load');
+const plate = document.getElementById('plate'), platebox = document.getElementById('platebox'), stage = document.getElementById('stage'), hint = document.getElementById('hint'), load = document.getElementById('load');
 const DENSE = [[270, 480], [450, 800], [720, 1280]];
 const FOV = 70, T0 = Math.tan(FOV * Math.PI / 360), DN = 1.6, DF = 42, GAM = 1.7;
 const GLOW = new THREE.Color("{{ACCENT}}");
@@ -171,6 +173,8 @@ function setPlate() { plate.style.backgroundImage = `url("${colImg.src}")`; plat
 function size() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); }
 function fitCamera() { // show the whole picture inside the stage
   const r = stage.getBoundingClientRect(), a = r.width / r.height, ia = W / H;
+  const pw = a > ia ? r.height * ia : r.width, ph = a > ia ? r.height : r.width / ia; // glow plate = picture frame only
+  Object.assign(platebox.style, { width: pw + 'px', height: ph + 'px', left: (r.width - pw) / 2 + 'px', top: (r.height - ph) / 2 + 'px' });
   camera.aspect = a; camera.fov = a > ia ? FOV : 2 * Math.atan(T0 * ia / a) * 180 / Math.PI; camera.updateProjectionMatrix();
   mat.uniforms.uProj.value = r.height * renderer.getPixelRatio() / (2 * Math.tan(camera.fov * Math.PI / 360));
 }
