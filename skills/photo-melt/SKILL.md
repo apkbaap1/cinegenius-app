@@ -35,7 +35,8 @@ Files in this skill:
      "prompt": "…the image prompt, shown with a Copy button; empty hides the section…",
      "prompt_note": "Model · ratio · resolution",
      "footer": "…handle or credit…",
-     "depth_white_is_near": null
+     "depth_white_is_near": null,
+     "plate": 0.55
    }
    ```
    - `headline` may contain one `<i>…</i>`: that word is shown in the accent colour.
@@ -72,6 +73,7 @@ Files in this skill:
 
 ## Gotchas
 
+- A photo has only one layer, so a point that flies away leaves a hole with nothing behind it. The page fills holes with a blurred, dimmed copy of the photo behind the points. `plate` sets its brightness (0.55 default; lower = darker holes, 0 = black).
 - The photo's real proportions are used, so landscape posters work. Fit is "contain": the whole picture shows, with black bars if needed.
 - A depth map with a different aspect ratio from the photo gets stretched. Make both from the same image.
 - Only use photos the user has the right to use. For actors' stills and posters, a credit line in `footer` is a good idea.
