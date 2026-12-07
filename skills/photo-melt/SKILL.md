@@ -9,6 +9,7 @@ A photo becomes a 3D cloud of points (one per pixel, placed by a depth map). Mov
 
 Files in this skill:
 - `assets/template.html`: the engine (Three.js r128 from cdnjs, GLSL simplex-noise curl field, 32 overlapping gusts, auto-walk demo, photo/depth upload, wind and density sliders, copy-prompt box).
+- `scripts/depth.py`: makes the depth map from the photo (Depth Anything V2).
 - `scripts/build.py`: puts the photo, the depth map and all the text into the template and writes one self-contained `index.html`.
 
 ## Workflow
@@ -19,7 +20,7 @@ Files in this skill:
    - Ask for vertical 9:16 for reels.
    - Pictures with strong depth melt best: a path, a road or a corridor going into the distance, things close to the lens at the bottom and sides, a dark background.
    - Faces and posters also work, but they look flatter without a real depth map.
-2. **Get the depth map (optional but much better).** The user makes it in any depth tool, for example Depth Anything V2/V3 (on Hugging Face, Magnific or ComfyUI) or Marigold. It must be the same picture at the same aspect ratio. Without one, the page guesses depth: the bottom of the picture is near and dark areas are far.
+2. **Get the depth map (optional but much better).** Make it yourself with `scripts/depth.py` (Depth Anything V2 base, ONNX, runs on CPU in about 30 s; setup lines are at the top of the script). Look at the result: near things should be white. Or the user makes it in any depth tool, for example Depth Anything V2/V3 (on Hugging Face, Magnific or ComfyUI) or Marigold. It must be the same picture at the same aspect ratio. Without one, the page guesses depth: the bottom of the picture is near and dark areas are far.
 3. **Write the config** (`page.json`, every field optional). Defaults are in Telugu–English (Tenglish) written in Telugu script. Change the words for the topic, and keep them in Telugu script unless the user asks otherwise.
    ```json
    {
