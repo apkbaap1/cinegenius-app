@@ -50,8 +50,9 @@ DEFAULTS = {
     "prompt_note": "",
     "footer": "",
     "depth_white_is_near": None,
-    "plate": 1.5,
-    "plate_tint": 0.45,
+    "plate": 1.08,
+    "plate_tint": 0.18,
+    "plate_blur": 1.5,
 }
 
 
@@ -130,6 +131,7 @@ def main():
         "DEPTH_INVERT": "true" if invert else "false",
         "PLATE": str(cfg["plate"]),
         "PLATE_TINT": str(cfg["plate_tint"]),
+        "PLATE_BLUR": str(cfg["plate_blur"]),
         "COLOR_SRC": data_url(a.photo),
         "DEPTH_SRC": data_url(a.depth) if a.depth else "",
         "MASK_SRC": data_url(a.mask) if a.mask else "",
