@@ -85,6 +85,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--photo", required=True)
     ap.add_argument("--depth")
+    ap.add_argument("--mask", help="protect mask: white = never moves")
     ap.add_argument("--config")
     ap.add_argument("--out", default="index.html")
     a = ap.parse_args()
@@ -127,6 +128,7 @@ def main():
         "DEPTH_INVERT": "true" if invert else "false",
         "COLOR_SRC": data_url(a.photo),
         "DEPTH_SRC": data_url(a.depth) if a.depth else "",
+        "MASK_SRC": data_url(a.mask) if a.mask else "",
     }
     with open(TEMPLATE, encoding="utf-8") as f:
         out = f.read()

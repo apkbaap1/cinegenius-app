@@ -76,12 +76,13 @@ footer{padding:26px 0 40px;color:var(--dim);font-size:14px}
 {
 const C_SRC = "{{COLOR_SRC}}";
 const D_SRC = "{{DEPTH_SRC}}"; // empty = guess depth from the photo
+const K_SRC = "{{MASK_SRC}}"; // protect mask, white = never moves; empty = none
 const TXT = {{TXT_JSON}};
 const stage = document.getElementById('stage'), hint = document.getElementById('hint'), load = document.getElementById('load');
 const DENSE = [[270, 480], [450, 800], [720, 1280]];
 const FOV = 70, T0 = Math.tan(FOV * Math.PI / 360), DN = 1.6, DF = 42, GAM = 1.7;
 const GLOW = new THREE.Color("{{ACCENT}}");
-let renderer, scene, camera, pts, mat, W = 1, H = 1, colImg = null, depImg = null, invert = {{DEPTH_INVERT}}, dens = 1;
+let renderer, scene, camera, pts, mat, W = 1, H = 1, colImg = null, depImg = null, keepImg = null, invert = {{DEPTH_INVERT}}, dens = 1;
 const NB = 32, bursts = []; let bi = 0, auto = false, autoT = 0;
 
 const NOISE = `
@@ -109,7 +110,7 @@ float snoise(vec3 v, out vec3 gradient){
 }
 vec3 curl(vec3 p){ vec3 g1,g2; snoise(p,g1); snoise(p+vec3(31.41,17.73,-9.27),g2); return cross(g1,g2); }
 float env(float age, float rise, float hold, float settle){ return smoothstep(0.0,rise,age)*(1.0-smoothstep(hold,hold+settle,age)); }`;
-const VS = `attribute vec3 color; attribute float rnd;
+const VS = `attribute vec3 color; attribute float rnd; attribute float keep;
 varying vec3 vC; varying float vG;
 uniform float uT, uProj, uPix, uWind; uniform vec3 uGlow; uniform vec4 uB[${NB}];
 ${NOISE}
@@ -118,6 +119,7 @@ void main(){
   for(int k=0;k<${NB};k++){ vec4 b=uB[k]; float ag=uT-b.w; if(ag<0.0||ag>5.0) continue;
     vec3 d=p0-b.xyz; d.y/=2.2; float infl=exp(-dot(d,d)/0.55);
     float a=infl*env(ag,0.15,0.9,1.8)*uWind; if(a>A){A=a; age=ag;} hot=max(hot,infl*exp(-ag*3.0)); }
+  A*=1.0-keep; hot*=1.0-keep;
   vec3 p=p0;
   if(A>0.002){ float len=A*(1.0+2.6*smoothstep(0.0,1.5,age))*(0.6+0.8*rnd);
     for(int k=0;k<5;k++){ vec3 c=curl(p*0.32+vec3(0.0,0.0,uT*0.18)); p+=(c/(length(c)+0.35)+vec3(0.0,0.45,0.0))*(len/5.0); } }
@@ -150,12 +152,13 @@ function build() {
   else far = guessDepth(col, gw, gh);
   const order = new Uint32Array(n); for (let i = 0; i < n; i++) order[i] = i;
   order.sort((a, b) => far[b] - far[a]);
-  const pos = new Float32Array(n * 3), rgb = new Float32Array(n * 3), rnd = new Float32Array(n);
+  const km = keepImg ? pix(keepImg, gw, gh) : null;
+  const pos = new Float32Array(n * 3), rgb = new Float32Array(n * 3), rnd = new Float32Array(n), keep = new Float32Array(n);
   for (let j = 0; j < n; j++) { const i = order[j], x = i % gw, y = (i / gw) | 0;
     pos.set(unproject((x + 0.5) / gw, 1 - (y + 0.5) / gh, far[i]), j * 3);
-    rgb[j * 3] = col[i * 4] / 255; rgb[j * 3 + 1] = col[i * 4 + 1] / 255; rgb[j * 3 + 2] = col[i * 4 + 2] / 255; rnd[j] = Math.random(); }
+    rgb[j * 3] = col[i * 4] / 255; rgb[j * 3 + 1] = col[i * 4 + 1] / 255; rgb[j * 3 + 2] = col[i * 4 + 2] / 255; rnd[j] = Math.random(); keep[j] = km ? km[i * 4] / 255 : 0; }
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(rgb, 3)); g.setAttribute('rnd', new THREE.BufferAttribute(rnd, 1));
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(rgb, 3)); g.setAttribute('rnd', new THREE.BufferAttribute(rnd, 1)); g.setAttribute('keep', new THREE.BufferAttribute(keep, 1));
   g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, -20), 1e4);
   if (pts) { scene.remove(pts); pts.geometry.dispose(); }
   mat.uniforms.uPix.value = 2 * T0 / gh;
@@ -188,7 +191,7 @@ function tick() {
   renderer.render(scene, camera); requestAnimationFrame(tick);
 }
 async function loadDefault() {
-  colImg = await loadImg(C_SRC); depImg = D_SRC ? await loadImg(D_SRC) : null; invert = {{DEPTH_INVERT}};
+  colImg = await loadImg(C_SRC); depImg = D_SRC ? await loadImg(D_SRC) : null; keepImg = K_SRC ? await loadImg(K_SRC) : null; invert = {{DEPTH_INVERT}};
   W = colImg.naturalWidth; H = colImg.naturalHeight;
 }
 async function init() {
@@ -207,7 +210,7 @@ async function init() {
 const note = document.getElementById('note');
 const fileImg = (f) => loadImg(URL.createObjectURL(f));
 document.getElementById('fPhoto').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return;
-  colImg = await fileImg(f); W = colImg.naturalWidth; H = colImg.naturalHeight; depImg = null; invert = false; build(); fitCamera(); note.textContent = TXT.photoLoaded; });
+  colImg = await fileImg(f); W = colImg.naturalWidth; H = colImg.naturalHeight; depImg = null; keepImg = null; invert = false; build(); fitCamera(); note.textContent = TXT.photoLoaded; });
 document.getElementById('fDepth').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return;
   depImg = await fileImg(f); const d = pix(depImg, 32, 56); let top = 0, bot = 0; for (let x = 0; x < 32; x++) { top += d[x * 4]; bot += d[(55 * 32 + x) * 4]; }
   invert = bot > top; build(); // bottom of frame is usually near: flip maps drawn white = near

@@ -10,6 +10,7 @@ A photo becomes a 3D cloud of points (one per pixel, placed by a depth map). Mov
 Files in this skill:
 - `assets/template.html`: the engine (Three.js r128 from cdnjs, GLSL simplex-noise curl field, 32 overlapping gusts, auto-walk demo, photo/depth upload, wind and density sliders, copy-prompt box).
 - `scripts/depth.py`: makes the depth map from the photo (Depth Anything V2).
+- `scripts/mask.py`: makes a protect mask so chosen figures (deities, the hero, a face) never melt.
 - `scripts/build.py`: puts the photo, the depth map and all the text into the template and writes one self-contained `index.html`.
 
 ## Workflow
@@ -42,9 +43,10 @@ Files in this skill:
    - `steps: []` hides the "how it was made" section.
    - `depth_white_is_near`: `null` guesses from the map, `true`/`false` forces it. Depth Anything draws near = white. If the picture comes out inside out (sky in front), flip this.
    - Labels you can override: loading, hint, photo, depth, auto, reset, wind, points, note, steps_title, prompt_title, copy, copied, copy_fail, photo_loaded, depth_loaded, depth_flipped, no_webgl.
+3b. **Protect figures (optional).** When people or deities are in the picture, ask whether they should melt or stay. For devotional scenes, keep them still by default: only the world around them blows away. Run `scripts/mask.py depth.png mask.png --box x0,y0,x1,y1 --feet Y` with a box around the figures and the line where their feet meet the ground (fractions of the picture). Overlay the mask on the photo in red and look at it. Tune until only the figures are covered, then pass `--mask mask.png` to the build.
 4. **Build:**
    ```bash
-   python3 scripts/build.py --photo photo.jpg --depth depth.png --config page.json --out index.html
+   python3 scripts/build.py --photo photo.jpg --depth depth.png [--mask mask.png] --config page.json --out index.html
    ```
    Pillow shrinks the images to 1280 px and JPEG, which gives a page of about 0.3–1 MB. Without Pillow the files go in as they are.
 5. **Check it** with Playwright: open it with Chromium using `--use-gl=swiftshader --enable-unsafe-swiftshader`, wait about 4 s while the auto walk runs, then take a screenshot. Look for points scattering, no black page and no console errors.
