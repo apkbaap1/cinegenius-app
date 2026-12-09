@@ -19,8 +19,8 @@ Location (16:9): tiny studio apartment, a gigantic dark TV covering the whole ba
 Clip 1 (Lucia = @Image1, Dante = @Image2, studio = @Image3)
 - [0-3s] Lucia, pointing at the TV: "You bought a ninety-eight inch TV?!"
 - [3-5s] Dante: "Mm. Black Friday."
-- [5-8s] Lucia: "We live in a studio!" Dante: "Mm. Now it's a cinema."
-- [8-12s] Lucia, pointing at the box in the doorway: "It doesn't even fit through the door!"
+- [5-9s] Lucia: "We live in a studio!" Dante: "Mm. Now it's a cinema."
+- [9-12s] Lucia, pointing at the box in the doorway: "It won't fit through the door!"
 - [12-15s] Dante: "Mm. The door is the problem." Lucia stares in silence.
 
 Clip 2 (Rocco = @Image1, Dante = @Image2, Lucia silent = @Image3, studio = @Image4)
@@ -33,6 +33,8 @@ Clip 2 (Rocco = @Image1, Dante = @Image2, Lucia silent = @Image3, studio = @Imag
 
 Location (16:9): inside a sedan on an endless country road at golden hour, a lone cow behind a fence outside.
 
+Location 2 (16:9): a small border crossing on a snowy country road at golden hour: a little booth with a striped barrier arm, a maple leaf flag on a pole, snowbanks, pine trees. Empty, no people, no letters on the booth or signs.
+
 Clip 1 (Lucia = @Image1, Dante = @Image2, car = @Image3)
 - [0-3s] Lucia, arms crossed: "We've been driving for three hours."
 - [3-5s] Dante: "Mm. Scenic route."
@@ -40,11 +42,12 @@ Clip 1 (Lucia = @Image1, Dante = @Image2, car = @Image3)
 - [9-12s] Lucia, pointing at the cow: "We passed that cow four times!"
 - [12-15s] Dante: "Mm. Different cow."
 
-Clip 2 (Rocco = @Image1, Dante = @Image2, Lucia silent = @Image3, car = @Image4)
+Clip 2 (Rocco = @Image1, Dante = @Image2, Lucia silent = @Image3, car = @Image4, border = @Image5)
 - [0-3s] Rocco leans forward: "Bro. Want me to ask for directions?"
 - [3-6s] Dante: "Mm. Men don't ask."
-- [6-9s] Rocco, moved: "Mm. Respect."
-- [9-15s] Wide: the car passes a maple leaf flag and a small border booth in the snow. Dante: "Mm. Welcome to Canada." Lucia facepalms.
+- [6-9s] Rocco, moved, copying Dante's slow nod for the first time: "Mm. Respect."
+- [9-12s] Wide, outside (the border of @Image5): the car rolls past the maple leaf flag and the booth in the snow. No dialogue.
+- [12-15s] Close-up, inside the car (@Image4), snow now outside the windows: Dante, facing the camera: "Mm. Welcome to Canada." Lucia facepalms in the background. Cut to black.
 
 ## 25 more episode ideas
 
