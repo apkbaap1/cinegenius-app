@@ -4,6 +4,7 @@ import { ScriptAnalysis, Language } from './types';
 import { parseScript } from './services/geminiService';
 import ScriptInput from './components/ScriptInput';
 import Dashboard from './components/Dashboard';
+import ExercisePicker from './components/ExercisePicker';
 import { FilmIcon, SparklesIcon } from './components/icons';
 
 export default function App() {
@@ -13,6 +14,7 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [language, setLanguage] = useState<Language>('English');
+  const [view, setView] = useState<'script' | 'exercises'>('script');
 
   const fileToBase64 = (file: File): Promise<string> => new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -73,7 +75,15 @@ export default function App() {
               <FilmIcon className="w-8 h-8 text-brand-primary" />
               <h1 className="text-xl sm:text-2xl font-bold text-gray-100 tracking-tight">CineGenius</h1>
             </div>
-            {analysis && (
+            <div className="flex items-center gap-3">
+            <button
+                onClick={() => setView(view === 'exercises' ? 'script' : 'exercises')}
+                aria-pressed={view === 'exercises'}
+                className="px-4 py-2 text-sm font-semibold text-gray-200 rounded-md border border-base-300 hover:bg-base-300 focus:outline-none focus:ring-2 focus:ring-brand-secondary transition-colors"
+            >
+                {view === 'exercises' ? 'Back to Script' : 'Exercises'}
+            </button>
+            {analysis && view === 'script' && (
                  <button
                     onClick={resetApp}
                     className="px-4 py-2 text-sm font-semibold text-white bg-brand-primary rounded-md hover:bg-brand-secondary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-base-100 focus:ring-brand-secondary transition-colors"
@@ -81,12 +91,15 @@ export default function App() {
                     New Project
                 </button>
             )}
+            </div>
           </div>
         </div>
       </header>
       
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {!analysis ? (
+        {view === 'exercises' ? (
+          <ExercisePicker />
+        ) : !analysis ? (
           <ScriptInput
             script={script}
             setScript={setScript}
