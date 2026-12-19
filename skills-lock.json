@@ -1,11 +1,18 @@
 {
-  "version": 1,
   "skills": {
+    "movekit": {
+      "commit": "8ace49f7055ee66c318f9ce1118b7df4de7bc778",
+      "computedHash": "d34d84f47e68ac47d4bdc8e627b673d4fc0a71ff4fc9abc032376dff9270e460",
+      "skillPath": "skills/movekit/SKILL.md",
+      "source": "movekit-dev/agent-skills",
+      "sourceType": "github"
+    },
     "openfilm": {
-      "source": "openfilm/openfilm",
-      "sourceType": "github",
+      "computedHash": "b09c32234ec9d8e46f8ba8da435ac2409d875a567f9923e1110f075fbe57086a",
       "skillPath": "skills/openfilm/SKILL.md",
-      "computedHash": "a30f15632ebb29295dfff7131faf2c212e17f2bae2918a87ef0f716dcca8a157"
+      "source": "openfilm/openfilm",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
