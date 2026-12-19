@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# MoveKit import (licensed files; repo is public, keep out of git)
+public/movekit/
+movekit/catalog.json
+movekit/status.json
+.env.local
