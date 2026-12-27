@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href="fonts/node_modules/@fontsource/anek-telugu/telugu-300.css"><link rel=stylesheet href="fonts/node_modules/@fontsource/anek-telugu/telugu-600.css"><link rel=stylesheet href="fonts/node_modules/@fontsource/anek-telugu/latin-300.css"><link rel=stylesheet href="fonts/node_modules/@fontsource/anek-telugu/latin-600.css">
+<style>*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Anek Telugu';color:#fff}
+.c{position:absolute;left:70px;right:70px;text-align:center;font-weight:600;line-height:1.32;font-size:78px;text-shadow:0 2px 26px #000a,0 0 60px #0007}
+.c span{display:inline-block;margin:0 .13em;padding:.12em 0}
+.thin{font-weight:300}.big{font-size:104px}
+.hny{font-size:96px;font-weight:600;letter-spacing:.075em;line-height:1.1;white-space:nowrap}.wish{font-size:63px;font-weight:600;white-space:nowrap}</style>
+<body><script>
+const L=[
+ {a:.35,b:2.75,y:400,h:'<div class=big><span class=thin>2026…</span><span>థాంక్యూ</span></div>'},
+ {a:4.75,b:6.9,y:1290,h:'<div><span class=thin>కొన్ని</span><span class=thin>మలుపులు</span><br><span>స్లో</span><span>చేస్తాయి…</span></div>'},
+ {a:7.05,b:9.0,y:1310,h:'<div class=big><span class=thin>కానీ</span><span>ఆపలేవు.</span></div>'},
+ {a:11.8,b:13.25,y:330,h:'<div class=big><span class=thin>కొత్త</span><span>సంవత్సరం.</span></div>'},
+ {a:13.35,b:15.35,y:330,h:'<div class=big><span class=thin>కొత్త</span><span>డైరెక్షన్.</span></div>'},
+ {a:18.7,b:99,y:205,h:'<div class=hny><span>HAPPY</span><span>NEW</span><span>YEAR</span></div><div class=wish><span>నూతన</span><span>సంవత్సర</span><span>శుభాకాంక్షలు</span></div>'}];
+L.forEach(l=>{l.e=document.createElement('div');l.e.className='c';l.e.style.top=l.y+'px';l.e.innerHTML=l.h;document.body.append(l.e);l.s=[...l.e.querySelectorAll('span')]});
+const cl=x=>Math.min(Math.max(x,0),1),out=x=>1-(1-cl(x))**4;
+window.at=t=>{let on=false;for(const l of L){const v=t>=l.a&&t<l.b;l.e.style.display=v?'':'none';if(!v)continue;on=true;const q=cl((l.b-t)/.28);
+ l.s.forEach((s,i)=>{const u=out((t-l.a-i*.13)/.7);s.style.opacity=u*q;s.style.transform=`translateX(${(1-u)*90-(1-q)*70}px)`;s.style.filter=`blur(${((1-u)*14+(1-q)*10).toFixed(2)}px)`;s.style.textShadow=`0 2px 26px #000a,0 0 60px #0007,0 0 ${30*(1-u)+6}px rgba(255,255,255,${.9*(1-u)})`})}return on};
+</script>

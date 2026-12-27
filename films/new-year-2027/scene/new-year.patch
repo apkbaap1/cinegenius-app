@@ -1,0 +1,115 @@
+--- a/src/coast/shot.js
++++ b/src/coast/shot.js
+@@ -2,15 +2,16 @@
+ import { START } from '../shots.js';
+ import { frameAt, HALF } from '../path.js';
+ import { pchip } from '../timeline.js';
++import { spot } from '../newyear.js';
+ // ПРОЕЗД. До вылета из виража — START из src/shots.js (под этот кусок посчитан воздух), дальше путь к морю:
+ // через пляж к воде, второе замедление на мокром песке и уход вдоль прибоя.
+ const A = START;
+ export const SHORE_RUN = {
+-  ...A, path: null, dur: 19, shake: .45,
++  ...A, path: null, dur: 23, shake: .45,
+   marks: [[0, 'Approach'], [2.9, 'Bend'], [3.9, 'Slow motion'], [6.15, 'Launch'], [7.8, 'To the sea'], [10.7, 'Waterline'], [14.5, 'Along the surf']],
+   pts: [...A.pts, [83, -66, 16, 0], [98, -100, 9, 0], [108, -140, 5, 0], [112.5, -184, 3, 0], [113.5, -232, 1, 0], [109.5, -284, -5, 0], [99, -344, -9, 0], [83, -408, -12, 0], [62, -476, -12, 0]],
+-  run: [...A.run, [7.9, 72], [8.6, 101], [9.3, 128], [9.9, 148.5], [10.4, 162], [10.9, 171.5], [11.4, 177.5], [12.0, 181.5], [12.8, 184.8], [13.6, 187.8], [14.2, 190.4], [14.5, 193.2], [14.75, 198.6], [15.0, 207.5], [15.5, 229], [16.5, 272], [18, 335], [20, 418]], vout: 41,
+-  dustClock: [...A.dustClock, [11.2, 1.6], [14.2, 1.6], [15.2, 1.1], [19, 1.1]],
++  run: [...A.run, [7.9, 72], [8.6, 101], [9.3, 128], [9.9, 148.5], [10.4, 162], [10.9, 171.5], [11.4, 177.5], [12.0, 181.5], [12.8, 184.8], [13.6, 187.8], [14.2, 190.4], [14.5, 193.2], [14.75, 198.6], [15.0, 207.5], [15.5, 229], [16.5, 272], [17.2, 302], [18, 331], [19, 359], [20.5, 389], [23, 418]], vout: 9,
++  dustClock: [...A.dustClock, [11.2, 1.6], [14.2, 1.6], [15.2, 1.1], [23, 1.1]],
+   mapC: [30, -150], mapS: 384, mapN: 2560, org: [160, 340],
+ };
+ // Рамка стрелки со сглаженным направлением: к ней привязана едущая камера. f — вперёд, l — влево (к суше)
+@@ -32,6 +33,7 @@
+     frame: [...A.rig.frame.filter(f => f[0] <= 5.0), [5.6, .08, -.10, .30], [6.15, -.30, .02, .28], [6.45, -.12, .06, .24], [6.85, .26, .02, .24], [7.4, .26, -.10, .28], [8.4, .10, -.10, .22], [9.8, -.04, -.10, .20], [11.0, -.14, .06, .20], [12.6, -.06, .10, .24], [14.2, .06, .06, .24], [14.9, .10, -.02, .26], [15.8, .12, -.10, .24], [17.2, .14, -.14, .40], [20, .10, -.16, .6]],
+     fov: [...A.rig.fov.filter(f => f[0] <= 6.05), [6.7, 47], [7.8, 50], [9.6, 46], [11.2, 41], [13.6, 39], [14.6, 43], [15.3, 52], [17, 46], [20, 40]],
+     delay: [[0, 0], [5.9, .02], [6.3, .045], [7.2, .03], [9, .02], [14.6, .03], [15.2, .045], [16.5, .02], [20, 0]], lean: [-5, 34, .55], glide: .34, tau: 1.9 } },
++  { id: 'ny', name: 'New Year', hint: 'Along the shore, then the camera brakes in front of 2027', from: 0, to: 23 },
+   { id: 'water', name: 'At the Waterline', hint: 'The camera skims the water, circles the arrow in slow motion and lets it go', from: 8.2, to: 19, rig: {
+     at: dolly({ ride: [[7.6, -15, 1.7, 7.4], [9.4, -10, .80, 7.0], [10.9, -4.2, .46, 6.6], [12.2, .2, .38, 6.6], [13.4, 2.3, .36, 6.8], [14.2, 1.6, .38, 7.0], [14.9, -2.6, .44, 7.4], [15.7, -8.4, .60, 7.6], [16.8, -11, .85, 8.0], [19.2, -8, 1.25, 11.5]] }),
+     frame: [[7.6, .0, -.06, .3], [9.6, -.06, .02, .20], [11.0, -.12, .12, .20], [12.4, -.14, .16, .24], [14.2, -.10, .12, .26], [14.8, -.04, .08, .28], [15.6, .06, .02, .28], [16.8, .06, .02, .30], [20, -.10, .02, .5]],
+@@ -47,3 +49,9 @@
+     fov: [[0, 38], [3.4, 36], [5.6, 33], [6.8, 44], [9, 42], [11.6, 36], [14, 35], [15.2, 46], [17.4, 42], [20, 38]], delay: [[0, 0], [6.3, .04], [7.4, .02], [14.7, .03], [15.6, .02], [20, 0]], lean: [-5, 34, .55], glide: .34, tau: 1.8 } },
+   { id: 'first', name: 'Original', hint: 'The first take, where it all began', from: 0, to: 10.5, crane: true, rig: A.rig },
+ ];
++
++// New Year finish: the main take, but the camera brakes in front of the year and lets the arrow fly on through it
++{ const main = TAKES[0].rig, ny = TAKES.find(q => q.id === 'ny'), ss = u => { u = Math.min(Math.max(u, 0), 1); return u * u * u * (u * (u * 6 - 15) + 10); }, cut = (k, t) => k.filter(q => q[0] < t);
++  ny.rig = { ...main, at: (t, shot, path, k) => { const a = main.at(Math.min(t, 18.9), shot, path, k), m = ss((t - 14.7) / 2.5); a.y += 6 * (1 - ss(t / 2.9)); if (m <= 0) return a; const s = spot(path, 'now'), b = s.C.clone().addScaledVector(s.T, -50 + 1.1 * Math.max(t - 15, 0)); b.y = 2.1; return a.lerp(b, m); },
++    aim: (t, P, path) => { const m = ss((t - 15.6) / 1.8); if (m > 0) { const s = spot(path, 'now'); P.lerp(s.C.clone().setY(2.6), m); } return P; },
++    frame: [...cut(main.frame, 15.5), [15.8, .06, -.10, .24], [17.2, 0, -.30, .35], [23, 0, -.30, .4]], fov: [...cut(main.fov, 15.2), [15.3, 50], [17.2, 46], [23, 42]] }; }
+--- a/src/main.js
++++ b/src/main.js
+@@ -21,6 +21,7 @@
+ import { FreeCam } from './freecam.js';
+ import { boot } from './boot.js';
+ import { SIM } from './sim.js';
++import { NewYear } from './newyear.js';
+ 
+ const canvas = document.getElementById('c');
+ let renderer;
+@@ -28,7 +29,7 @@
+ catch { document.body.classList.add('nogl'); throw new Error('WebGL2 is not available'); }
+ renderer.autoClear = false; renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.info.autoReset = false;
+ 
+-const mark = {}, m0 = performance.now(), small = Math.min(innerWidth, innerHeight) < 600;
++const mark = {}, m0 = performance.now(), small = true;
+ const [assets, clouds, wind] = await Promise.all([loadAssets(), loadClouds(), loadWind(k => boot.show('Loading air currents', .02 + k * .30))]);
+ mark.load = performance.now() - m0; await boot.step('Mixing sand and basalt', .34);
+ const shared = bakeShared(renderer, assets);
+@@ -41,7 +42,7 @@
+   uS: V(0), uV0: V(17), uGlow: V(1), uTime: V(0), uFrame: V(0), uW: V(0), uYaw: V(0), uLaunch: V(-1e4), uWake: V(0), uTail: V(1), uNear: V(0), uSpan: V(.85),
+   uDW: V(0), uDepth: V(null), uTrailDepth: V(null), uRes: V(new THREE.Vector2()), uTr: V(null), uInvVP: V(new THREE.Matrix4()), uCam: V(new THREE.Vector3()),
+ };
+-const sand = new Sand(U, wind, SIM.seed, small ? 400000 : 2097152);
++const sand = new Sand(U, wind, SIM.seed, +(new URLSearchParams(location.search).get("grains")||2097152));
+ const camera = new THREE.PerspectiveCamera(36, 16 / 9, .1, 900);
+ // Заготовки: побережье берёт их геометрию, а материалы дополняет туманом и берегом (variant в coast/glsl.js)
+ const geos = { ground: groundGeometry(), head: headGeometry(), threads: threadsGeometry(), trail: trailGeometry(), grains: grainsGeometry(46000) }, mats = { ground: groundMaterial(U), head: headMaterial(U), threads: threadsMaterial(U), trail: trailMaterial(U), grains: grainsMaterial(U) }, meshes = { rocks: rocks(U), stones: stonesMesh(U) };
+@@ -70,7 +71,7 @@
+ 
+ // Отрезки света: [назад, вверх] -> [назад, вверх] в полувысотах, сила на метр
+ const LAMPS = [[.05, .05, 1.1, .9, 1], [.05, -.05, 1.1, -.9, 1], [.1, 0, 2.2, 0, 1], [2.2, 0, 4.8, 0, .66], [4.8, 0, 9.0, 0, .40], [9.0, 0, 15.0, 0, .22]];
+-let shot = null, path = null, coast = null;
++let shot = null, path = null, coast = null, ny = null;
+ const onArrow = (s, b, y, out) => { const { P, U: Q } = frameAt(path, s - b * HALF); out.x = P.x + Q.x * y * HALF; out.y = P.y + Q.y * y * HALF; out.z = P.z + Q.z * y * HALF; };
+ 
+ const cam = { ...CAM }, lens = { focus: 1 }; let planned = false;
+@@ -134,7 +135,7 @@
+   { const p = coast.land.at.value, far = Math.hypot(eye.x - p.x, eye.z - p.z); if (finish.raw) { if (mid === undefined || mid !== draw.mid) { draw.mid = mid; coast.land.follow(eye, true, mid === undefined ? 7 : .2); } } else coast.land.follow(eye, far > 60); }      // панорама холмов едет за камерой; после склейки — сразу
+   U.uDW.value = Math.max(shot.w(t) - shot.w(tau(T - SH)), 0);
+   coast.frame(U.uW.value, LA, LB, U.uTip.value, U.uBody.value, glow, U.uRes.value.y);
+-  sand.goto(r, shot.wd(t)); sand.shade(r, quality.stride);
++  ny.frame(t); sand.goto(r, shot.wd(t)); sand.shade(r, quality.stride);
+   r.setClearColor(0, 0);
+   r.setRenderTarget(sceneRT); r.clear(); r.render(coast.world, camera);
+   r.setRenderTarget(trailRT); r.clear(); r.render(coast.trail, camera);
+@@ -173,7 +174,7 @@
+ api.setTake = id => { take = TAKES.find(q => q.id === id) || TAKES[0]; state.take = take.id; const was = state.t; setRange(take.from, take.to); state.t = Math.min(Math.max(was, take.from), take.to - 1e-3); replan(); api.touch(); };
+ // ---------- сборка сцены ----------
+ { const say = boot.part(.40, .94), m = performance.now();
+-  coast = await new Coast({ clouds, r: renderer, U, shared, post, sand, camera, mats, geos, meshes, small }).build(say); shot = coast.shot; path = shot.path;
++  coast = await new Coast({ clouds, r: renderer, U, shared, post, sand, camera, mats, geos, meshes, small }).build(say); shot = coast.shot; path = shot.path; ny = new NewYear({ U, coast, shot, path });
+   await say('Compiling shaders', .82); for (const q of [coast.world, coast.trail, coast.grain, coast.dewScene]) await renderer.compileAsync(q, camera); mark.coast = performance.now() - m;
+   sand.load(shot); const q = performance.now(); await sand.warm(renderer, k => say('Simulating the dust', .9 + k * .1)); mark.warm = performance.now() - q; }
+ api.knobs = makeKnobs({ U, post, gain, cam, lens, replan, coast });
+@@ -216,7 +217,7 @@
+ const loadScreen = document.getElementById('load').cloneNode(true);
+ window.__demo = {
+   loadScreen, filmOn(f) { movie = f; }, filmAim: q => point(q), film: async o => (await import('./film.js')).film(window.__demo, o),      // фильм-демонстрация в папку renders
+-  coast, free, cam, lens, replan, mark, sand, wind, post, exportSim: url => exportSim(renderer, shot, makeEvents(path, SIM.seed, shot.launchS), url, START.dur),
++  ny, get path() { return path; }, coast, free, cam, lens, replan, mark, sand, wind, post, exportSim: url => exportSim(renderer, shot, makeEvents(path, SIM.seed, shot.launchS), url, START.dur),
+   state, quality, view, ui, api, offline, renderer, render, resize, U, camera,
+   // крупные планы в папку renders
+   closeups: async (list, o) => { const m = await import('./closeups.js'); return m.closeups(offline, list || m.LIST, { mood: c => { coast.lens.amount = c ? c.drops ?? 0 : 1; const b = [...document.querySelectorAll('#looks button')].find(q => q.textContent === (c?.mood || 'Dusk')); if (b?.getAttribute('aria-pressed') !== 'true') { b.click(); coast.settle(true); } }, ...o }); },
+--- a/src/operator.js
++++ b/src/operator.js
+@@ -31,7 +31,7 @@
+   const lens = pchip(R.fov), fov = gauss(arr(k.zoom === 1 ? lens : t => 2 * Math.atan(Math.tan(lens(t) * rad / 2) / k.zoom) / rad), .11), key = c => pchip(R.frame.map(f => [f[0], f[c]])), cx = key(1), cy = key(2), cw = key(3), delay = pchip(R.delay);
+   const yawT = new Float64Array(n), pitT = new Float64Array(n), w = new Float64Array(n); let prev = 0;
+   for (let i = 0; i < n; i++) {
+-    const t = T(i), f = frameAt(path, shot.s(t - delay(t)) - 1.1).P, dx = f.x - X[i], dy = f.y - Y[i], dz = f.z - Z[i];
++    const t = T(i), f0 = frameAt(path, shot.s(t - delay(t)) - 1.1).P, f = R.aim ? R.aim(t, f0, path) : f0, dx = f.x - X[i], dy = f.y - Y[i], dz = f.z - Z[i];
+     const tv = Math.tan(fov[i] * rad / 2), pitA = Math.atan2(dy, Math.hypot(dx, dz)), pc = pitA - Math.atan(cy(t) * tv);
+     let y = Math.atan2(dx, -dz) - Math.atan(cx(t) * tv * 16 / 9 * Math.cos(pitA - pc) / Math.cos(pc)); while (y - prev > Math.PI) y -= 2 * Math.PI; while (y - prev < -Math.PI) y += 2 * Math.PI; prev = y;
+     yawT[i] = y; pitT[i] = pc; w[i] = cw(t);
