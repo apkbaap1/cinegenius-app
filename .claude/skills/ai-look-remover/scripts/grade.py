@@ -6,7 +6,8 @@
   grade.py filter IN         (same options as export; prints the ffmpeg -vf string)
 
 Needs Python 3.8+ and ffmpeg/ffprobe only. Presets, filter chain and reference
-matching are ported from https://github.com/promptmastery/ai-look-remover (MIT).
+matching are ported from https://github.com/promptmastery/ai-look-remover (MIT),
+except saturation, which runs in RGB to keep whites neutral.
 """
 import argparse, json, subprocess, sys
 from collections import Counter
@@ -142,6 +143,13 @@ def n(x, d=3):
     return "0" if s in ("", "-0") else s
 
 
+def saturate(t):
+    """Saturation in RGB. ffmpeg's eq=saturation rounds 8-bit chroma down, which tints whites green."""
+    luma = {"r": .2126, "g": .7152, "b": .0722}
+    return "format=gbrp,colorchannelmixer=" + ":".join(
+        f"{o}{c}={n((1 - t) * luma[c] + (t if o == c else 0), 4)}" for o in "rgb" for c in "rgb")
+
+
 def build(v, m=None, strength=1.0):
     out = []
     if m:
@@ -158,12 +166,14 @@ def build(v, m=None, strength=1.0):
         out += ["format=gbrp", "lutrgb=r={}:g={}:b={}".format(*chans)]
         sat = 1 + (msat - 1) * strength
         if abs(sat - 1) > .005:
-            out.append(f"eq=saturation={n(sat)}")
+            out.append(saturate(sat))
     if v.get("exp"):
         g = n(2 ** v["exp"], 4)
         out.append(f"colorchannelmixer=rr={g}:gg={g}:bb={g}")
-    if (v["con"], v["sat"], v["gam"]) != (1, 1, 1):
-        out.append(f"eq=contrast={n(v['con'])}:saturation={n(v['sat'])}:gamma={n(v['gam'])}")
+    if (v["con"], v["gam"]) != (1, 1):
+        out.append(f"eq=contrast={n(v['con'])}:gamma={n(v['gam'])}")
+    if v["sat"] != 1:
+        out.append(saturate(v["sat"]))
     b, w, s = v["blk"], v["wht"], v["s"]
     if (b, w, s) != (0, 1, 0):
         out.append(f"curves=all='0/{n(b)} 0.25/{n(.25 - s + b * .75, 4)} 0.5/{n(.5 * (w - b) + b, 4)} "

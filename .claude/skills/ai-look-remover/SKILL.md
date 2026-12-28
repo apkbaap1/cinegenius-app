@@ -66,4 +66,4 @@ description: Colour grade AI-generated video or photos (Seedance, Kling, Veo, So
 
 ## Credit
 
-Presets, filter chain and matching method come from [promptmastery/ai-look-remover](https://github.com/promptmastery/ai-look-remover) (MIT, see `LICENSE`), ported here from its browser app to a command-line script.
+Presets, filter chain and matching method come from [promptmastery/ai-look-remover](https://github.com/promptmastery/ai-look-remover) (MIT, see `LICENSE`), ported here from its browser app to a command-line script. Saturation differs: it runs in RGB, because ffmpeg's `eq=saturation` tints whites green.
