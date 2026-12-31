@@ -1,3 +1,32 @@
+--- a/src/arrow.js
++++ b/src/arrow.js
+@@ -22,7 +22,7 @@
+     fragmentShader: HEAD + `in vec3 vN,vP,vL; out vec4 o; uniform vec3 cameraPosition; uniform float uGlow;
+       void main(){ float face=smoothstep(.55,.95,abs(normalize(vL).z)); vec3 N=normalize(vN);
+         // торцы чуть темнее, чтобы читался объём
+-        vec3 c=mix(vec3(1.05,1.16,1.28)*(1.+.35*abs(N.y)),vec3(5.2,5.4,5.6),face); o=vec4(enc(c*uGlow).rgb,0.); }`,
++        vec3 c=mix(vec3(1.9,.86,.20)*(1.+.35*abs(N.y)),vec3(6.8,3.35,.80),face); o=vec4(enc(c*uGlow).rgb,0.); }`,
+   });
+ }
+ 
+@@ -63,7 +63,7 @@
+         float dens=6.*exp(-zi*zi*.17-zi*.30)*(1.-smoothstep(1.-e,1.+e*.8,abs(v)));
+         if(cap) dens*=1.-smoothstep(.2,3.,z); dens*=1.+uNear;
+         float al=(1.-exp(-dens))*(1.-smoothstep(8.,13.,x)); if(al<.002) discard;
+-        vec3 c=mix(vec3(.62,.72,.82),vec3(5.2,5.4,5.6),exp(-zi*.62)); if(cap) c*=mix(.40,1.,smoothstep(0.,1.6,z));
++        vec3 c=mix(vec3(1.05,.42,.09),vec3(6.8,3.3,.78),exp(-zi*.62)); if(cap) c*=mix(.40,1.,smoothstep(0.,1.6,z));
+         o=vec4(c*al*uGlow,al*min(uGlow,1.));
+       }`,
+   });
+@@ -94,7 +94,7 @@
+         vec3 w=c+side*position.y*mr*2.1;
+         float s=uS-x, a=fade(worn(s,x),aB.y)*(1.-smoothstep(30.,62.,x))*smoothstep(.86*H,2.6,x)*step(0.,s);
+         a*=mix(1.,max(smoothstep(.15,.55,length(cross(T,normalize(cameraPosition-c)))),smoothstep(2.2,6.,x)),uNear);   // вплотную нить, повёрнутая торцом, у стрелки не рисуется
+-        vec3 tint=mix(vec3(.90,1.0,1.12),vec3(1.12,1.0,.86),smoothstep(.72,1.,aB.z)); // большинство холодные, несколько тёплых
++        vec3 tint=mix(vec3(1.30,.72,.22),vec3(1.35,1.02,.60),smoothstep(.72,1.,aB.z)); // большинство холодные, несколько тёплых
+         float hot=exp(-max(x-1.2,0.)*.46); vC=vec4(tint*mix(.80,4.4,hot)*uGlow,a*aB.x*cov); vV=position.y*2.1;
+         gl_Position=(q.w<.15||a<=0.)?vec4(2,2,2,1):projectionMatrix*viewMatrix*vec4(w,1.); }`,
+     fragmentShader: HEAD + `in float vV; in vec4 vC; out vec4 o; uniform sampler2D uDepth;
 --- a/src/coast/shot.js
 +++ b/src/coast/shot.js
 @@ -2,15 +2,16 @@
@@ -37,7 +66,16 @@
 +{ const main = TAKES[0].rig, ny = TAKES.find(q => q.id === 'ny'), ss = u => { u = Math.min(Math.max(u, 0), 1); return u * u * u * (u * (u * 6 - 15) + 10); }, cut = (k, t) => k.filter(q => q[0] < t);
 +  ny.rig = { ...main, at: (t, shot, path, k) => { const a = main.at(Math.min(t, 18.9), shot, path, k), m = ss((t - 14.7) / 2.5); a.y += 6 * (1 - ss(t / 2.9)); if (m <= 0) return a; const s = spot(path, 'now'), b = s.C.clone().addScaledVector(s.T, -50 + 1.1 * Math.max(t - 15, 0)); b.y = 2.1; return a.lerp(b, m); },
 +    aim: (t, P, path) => { const m = ss((t - 15.6) / 1.8); if (m > 0) { const s = spot(path, 'now'); P.lerp(s.C.clone().setY(2.6), m); } return P; },
-+    frame: [...cut(main.frame, 15.5), [15.8, .06, -.10, .24], [17.2, 0, -.30, .35], [23, 0, -.30, .4]], fov: [...cut(main.fov, 15.2), [15.3, 50], [17.2, 46], [23, 42]] }; }
++    frame: [[0, -.10, -.20, .40], [1.6, -.06, -.18, .40], ...cut(main.frame, 15.5).filter(q => q[0] > 2), [15.8, .06, -.10, .24], [17.2, 0, -.30, .35], [23, 0, -.30, .4]], fov: [[0, 31], [1.6, 32], [2.3, 36], ...cut(main.fov, 15.2).filter(q => q[0] > 2.5), [15.3, 50], [17.2, 46], [23, 42]] }; }
+--- a/src/knobs.js
++++ b/src/knobs.js
+@@ -87,5 +87,6 @@
+   ['Fog', { cov: 0, haze: 420, low: 700, fogh: 24, patch: 55, halo: 330, dusk: 55, covl: 72, covh: 70, wave: 60, sunp: 60 }],
+   ['Blue Hour', { sunh: -4, haze: 120, low: 150, halo: 180, sunp: 45, exp: 116, sat: 88 }],
+   ['Storm', { cov: 0, covl: 92, covh: 78, covd: 190, covs: 12, dusk: 40, sunp: 35, skyb: 88, haze: 270, low: 170, fogh: 30, halo: 200, wave: 230, foam: 190, drift: 1200, con: 108 }],
++  ['New Year', { sunh: -5, dusk: 170, skyb: 78, cov: 120, lit: 260, covh: 20, haze: 120, low: 190, halo: 230, sunp: 40, exp: 108, sat: 114 }],
+   ['Clear', { sunh: 15, suna: 118, disc: 40, lit: 260, covh: 0, haze: 130, low: 45, exp: 88, sat: 90 }],
+ ];
 --- a/src/main.js
 +++ b/src/main.js
 @@ -21,6 +21,7 @@
@@ -93,6 +131,15 @@
    await say('Compiling shaders', .82); for (const q of [coast.world, coast.trail, coast.grain, coast.dewScene]) await renderer.compileAsync(q, camera); mark.coast = performance.now() - m;
    sand.load(shot); const q = performance.now(); await sand.warm(renderer, k => say('Simulating the dust', .9 + k * .1)); mark.warm = performance.now() - q; }
  api.knobs = makeKnobs({ U, post, gain, cam, lens, replan, coast });
+@@ -203,7 +204,7 @@
+   if (still > .22 && !hq && !small) { hq = true; sand.lit = undefined; resize(); } else if (!still && hq) { hq = false; seen = 0; resize(); }
+   if (!hq || !drawn) { render(state.t, clock); drawn = true; } ui.sync(); requestAnimationFrame(tick);
+ }
+-await boot.step('Tuning to your graphics card', .96);
++U.uLamp.value.set(1.24, .66, .22); await boot.step('Tuning to your graphics card', .96);
+ // 20 мс замера ≈ 16 мс вживую: там процессор и видеокарта работают параллельно
+ // Разрешение подбирается один раз, по самому тяжёлому куску дубля, чтобы не прыгало на ходу
+ if (!small) {
 @@ -216,7 +217,7 @@
  const loadScreen = document.getElementById('load').cloneNode(true);
  window.__demo = {

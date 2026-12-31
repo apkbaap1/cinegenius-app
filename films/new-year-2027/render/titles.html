@@ -1,19 +1,30 @@
-<!doctype html><meta charset=utf8><link rel=stylesheet href="fonts/node_modules/@fontsource/anek-telugu/telugu-300.css"><link rel=stylesheet href="fonts/node_modules/@fontsource/anek-telugu/telugu-600.css"><link rel=stylesheet href="fonts/node_modules/@fontsource/anek-telugu/latin-300.css"><link rel=stylesheet href="fonts/node_modules/@fontsource/anek-telugu/latin-600.css">
-<style>*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Anek Telugu';color:#fff}
-.c{position:absolute;left:70px;right:70px;text-align:center;font-weight:600;line-height:1.32;font-size:78px;text-shadow:0 2px 26px #000a,0 0 60px #0007}
-.c span{display:inline-block;margin:0 .13em;padding:.12em 0}
-.thin{font-weight:300}.big{font-size:104px}
-.hny{font-size:96px;font-weight:600;letter-spacing:.075em;line-height:1.1;white-space:nowrap}.wish{font-size:63px;font-weight:600;white-space:nowrap}</style>
-<body><script>
+<!doctype html><meta charset=utf8><link rel=stylesheet href="fonts/node_modules/@fontsource-variable/archivo/wdth.css">
+<style>@font-face{font-family:Inter;src:url(Inter-ExtraBold.otf);font-weight:800}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;color:#fff}
+.c{position:absolute;left:0;right:0;text-align:center;font-family:'Archivo Variable';font-stretch:125%;font-weight:800;line-height:.98;letter-spacing:-.015em;text-transform:uppercase;white-space:nowrap}
+.w{display:inline-block;margin:0 .11em}.l{display:inline-block}.g{color:#ffb547}.t{font-weight:400;letter-spacing:.01em}
+#shade{position:absolute;left:0;right:0;bottom:0;height:690px;background:linear-gradient(transparent,#060a14d0 24%,#060a14f0 60%,#060a14)}#top{position:absolute;left:0;right:0;top:0;height:460px;background:linear-gradient(#060a14e0,#060a14b8 60%,transparent)}#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#ffe2ac,#ffb54788 45%,#ffb54722 80%)}
+#logo{position:absolute;left:0;right:0;top:1385px;display:flex;justify-content:center;align-items:center;gap:26px;font-family:Inter;font-weight:800;font-size:106px;letter-spacing:-.045em;line-height:1;color:#eef1f6}
+#logo svg{width:124px;height:124px;overflow:visible}#word{display:flex}#word span{display:inline-block}
+</style><body><div id=top></div><div id=shade></div><div id=flash></div>
+<div id=logo><svg id=mark viewBox="0 0 100 100"><rect x="10" y="38" width="80" height="52" rx="8" fill="#ffb547"/><g id=clap><rect x="10" y="20" width="80" height="16" rx="4" fill="#eef1f6"/><path d="M24 20 l-8 16 M42 20 l-8 16 M60 20 l-8 16 M78 20 l-8 16" stroke="#0b0d12" stroke-width="6"/></g><path d="M50 50 l3.5 8 l8.5 1 l-6.5 5.5 l2 8.5 l-7.5 -4.5 l-7.5 4.5 l2 -8.5 l-6.5 -5.5 l8.5 -1 z" fill="#0b0d12"/></svg><div id=word></div></div>
+<script>
+// a..b film seconds, y top, s size; w = [text, class, delay]
 const L=[
- {a:.35,b:2.75,y:400,h:'<div class=big><span class=thin>2026…</span><span>థాంక్యూ</span></div>'},
- {a:4.75,b:6.9,y:1290,h:'<div><span class=thin>కొన్ని</span><span class=thin>మలుపులు</span><br><span>స్లో</span><span>చేస్తాయి…</span></div>'},
- {a:7.05,b:9.0,y:1310,h:'<div class=big><span class=thin>కానీ</span><span>ఆపలేవు.</span></div>'},
- {a:11.8,b:13.25,y:330,h:'<div class=big><span class=thin>కొత్త</span><span>సంవత్సరం.</span></div>'},
- {a:13.35,b:15.35,y:330,h:'<div class=big><span class=thin>కొత్త</span><span>డైరెక్షన్.</span></div>'},
- {a:18.7,b:99,y:205,h:'<div class=hny><span>HAPPY</span><span>NEW</span><span>YEAR</span></div><div class=wish><span>నూతన</span><span>సంవత్సర</span><span>శుభాకాంక్షలు</span></div>'}];
-L.forEach(l=>{l.e=document.createElement('div');l.e.className='c';l.e.style.top=l.y+'px';l.e.innerHTML=l.h;document.body.append(l.e);l.s=[...l.e.querySelectorAll('span')]});
-const cl=x=>Math.min(Math.max(x,0),1),out=x=>1-(1-cl(x))**4;
-window.at=t=>{let on=false;for(const l of L){const v=t>=l.a&&t<l.b;l.e.style.display=v?'':'none';if(!v)continue;on=true;const q=cl((l.b-t)/.28);
- l.s.forEach((s,i)=>{const u=out((t-l.a-i*.13)/.7);s.style.opacity=u*q;s.style.transform=`translateX(${(1-u)*90-(1-q)*70}px)`;s.style.filter=`blur(${((1-u)*14+(1-q)*10).toFixed(2)}px)`;s.style.textShadow=`0 2px 26px #000a,0 0 60px #0007,0 0 ${30*(1-u)+6}px rgba(255,255,255,${.9*(1-u)})`})}return on};
+ {a:.12,b:1.42,y:470,s:152,r:[[['Goodbye','',0]]]},
+ {a:3.15,b:5.25,y:1235,s:98,r:[[['Some','t',0],['turns','t',.1]],[['slow','g',.42],['you','',.54],['down.','',.66]]]},
+ {a:5.5,b:7.7,y:1235,s:150,r:[[['None','',0]],[['stop','g',.16],['you.','',.32]]]},
+ {a:9.2,b:10.7,y:330,s:176,r:[[['New','t',0]],[['year.','g',.16]]]},
+ {a:10.85,b:12.35,y:330,s:150,r:[[['New','t',0]],[['direction.','g',.16]]]},
+ {a:15.2,b:99,y:212,s:128,r:[[['Happy','t',0],['new','g',.16],['year','g',.3]]]}];
+const FIT=940,out=x=>1-(1-cl(x))**4,cl=x=>Math.min(Math.max(x,0),1),LOGO=16.6;
+for(const l of L){const e=l.e=document.createElement('div');e.className='c';e.style.top=l.y+'px';e.style.fontSize=l.s+'px';l.q=[];for(const row of l.r){const d=document.createElement('div');for(const[t,c,dl]of row){const w=document.createElement('span');w.className='w '+c;[...t].forEach((ch,i)=>{const s=document.createElement('span');s.className='l';s.textContent=ch;w.append(s);l.q.push([s,dl+i*.022])});d.append(w)}e.append(d)}document.body.append(e)}
+const word=document.getElementById('word'),wl=[...'CineGenius'].map((c,i)=>{const s=document.createElement('span');s.textContent=c;if(i>3)s.style.color='#ffb547';word.append(s);return s}),mark=document.getElementById('mark'),clap=document.getElementById('clap'),shade=document.getElementById('shade'),logo=document.getElementById('logo'),flash=document.getElementById('flash');
+window.fit=()=>L.forEach(l=>{l.e.style.display='';l.e.style.width='max-content';const w=l.e.offsetWidth;l.e.style.width='';if(w>FIT)l.e.style.fontSize=l.s*FIT/w+'px'});
+window.at=t=>{for(const l of L){const v=t>=l.a&&t<l.b;l.e.style.display=v?'':'none';if(!v)continue;const q=cl((l.b-t)/.16),age=t-l.a;l.e.style.transform=`scale(${1+.018*Math.min(age,2.2)})`;
+ for(const[s,d]of l.q){const u=out((age-d)/.42);s.style.opacity=Math.min(u*1.4,1)*q;s.style.transform=`translate(${(1-u)*130-(1-q)*120}px,0) skewX(${(1-u)*-22+(1-q)*22}deg)`;s.style.filter=u<.995||q<1?`blur(${(1-u)*12+(1-q)*8}px)`:''}}
+ {let f=0;for(const[h,g]of[[1.29,.28],[5.46,.35],[12.34,.38],[14.8,.8]])if(t>=h)f=Math.max(f,g*Math.exp(-(t-h)*9));flash.style.opacity=f<.01?0:f;document.getElementById('top').style.opacity=out((t-15.1)/.8)*.9}
+ shade.style.opacity=out((t-LOGO+.35)/.8)*.95;const m=cl((t-LOGO)/.45),c=cl((t-LOGO-.12)/.26);logo.style.display=m>0?'':'none';
+ const b=1+2.4*(m-1)**3+1.4*(m-1)**2;mark.style.transform=`scale(${b}) rotate(${(1-out(m))*-18}deg)`;mark.style.opacity=cl(m*3);clap.style.transformOrigin='10px 36px';clap.style.transform=`rotate(${-30*(1-c*c)}deg)`;
+ wl.forEach((s,i)=>{const p=out((t-LOGO-.3-i*.03)/.45);s.style.opacity=p;s.style.transform=`translateX(${(1-p)*50}px)`})};
 </script>
