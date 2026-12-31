@@ -4,10 +4,10 @@
 .w{display:inline-block;margin:0 .11em}.l{display:inline-block}.g{color:#ffb547}.t{font-weight:400;letter-spacing:.01em}
 #shade{position:absolute;left:0;right:0;bottom:0;height:690px;background:linear-gradient(transparent,#060a14d0 24%,#060a14f0 60%,#060a14)}#top{position:absolute;left:0;right:0;top:0;height:460px;background:linear-gradient(#060a14e0,#060a14b8 60%,transparent)}#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#ffe2ac,#ffb54788 45%,#ffb54722 80%)}
 #logo{position:absolute;left:0;right:0;top:1375px;height:190px;display:flex;justify-content:center;align-items:center;gap:34px;font-family:'Archivo Variable';font-stretch:125%;font-size:104px;letter-spacing:-.01em;line-height:1;color:#fff}
-#mark{width:190px;height:190px}body.text #mark{display:none}body.badge #logo{font-size:86px}#word{display:flex;font-weight:800}#word span{display:inline-block}#word .st{color:#ffb547;font-weight:400;letter-spacing:.03em}
+#word{display:flex;font-weight:800}#word span{display:inline-block}#word .st{color:#ffb547;font-weight:400;letter-spacing:.03em}
 #line{height:5px;margin-top:20px;border-radius:3px;background:linear-gradient(90deg,#ffb54700,#ffb547 45%,#fff3d6);transform-origin:0 50%}
 </style><body><div id=top></div><div id=shade></div><div id=flash></div>
-<div id=logo><img id=mark src=badge.png><div><div id=word></div><div id=line></div></div></div>
+<div id=logo><div><div id=word></div><div id=line></div></div></div>
 <script>
 // a..b film seconds, y top, s size; w = [text, class, delay]
 const L=[
@@ -19,14 +19,13 @@ const L=[
  {a:15.2,b:99,y:212,s:128,r:[[['Happy','t',0],['new','g',.16],['year','g',.3]]]}];
 const FIT=940,out=x=>1-(1-cl(x))**4,cl=x=>Math.min(Math.max(x,0),1),LOGO=16.6;
 for(const l of L){const e=l.e=document.createElement('div');e.className='c';e.style.top=l.y+'px';e.style.fontSize=l.s+'px';l.q=[];for(const row of l.r){const d=document.createElement('div');for(const[t,c,dl]of row){const w=document.createElement('span');w.className='w '+c;[...t].forEach((ch,i)=>{const s=document.createElement('span');s.className='l';s.textContent=ch;w.append(s);l.q.push([s,dl+i*.022])});d.append(w)}e.append(d)}document.body.append(e)}
-document.body.className=location.hash=='#badge'?'badge':'text';const word=document.getElementById('word'),wl=[...'ACV STUDIO'].map((c,i)=>{const s=document.createElement('span');s.textContent=c;if(i==3)s.style.width='.26em';if(i>3)s.className='st';word.append(s);return s}),mark=document.getElementById('mark'),line=document.getElementById('line'),shade=document.getElementById('shade'),logo=document.getElementById('logo'),flash=document.getElementById('flash');
+const word=document.getElementById('word'),wl=[...'ACV STUDIO'].map((c,i)=>{const s=document.createElement('span');s.textContent=c;if(i==3)s.style.width='.26em';if(i>3)s.className='st';word.append(s);return s}),line=document.getElementById('line'),shade=document.getElementById('shade'),logo=document.getElementById('logo'),flash=document.getElementById('flash');
 window.fit=()=>L.forEach(l=>{l.e.style.display='';l.e.style.width='max-content';const w=l.e.offsetWidth;l.e.style.width='';if(w>FIT)l.e.style.fontSize=l.s*FIT/w+'px'});
 window.at=t=>{for(const l of L){const v=t>=l.a&&t<l.b;l.e.style.display=v?'':'none';if(!v)continue;const q=cl((l.b-t)/.16),age=t-l.a;l.e.style.transform=`scale(${1+.018*Math.min(age,2.2)})`;
  for(const[s,d]of l.q){const u=out((age-d)/.42);s.style.opacity=Math.min(u*1.4,1)*q;s.style.transform=`translate(${(1-u)*130-(1-q)*120}px,0) skewX(${(1-u)*-22+(1-q)*22}deg)`;s.style.filter=u<.995||q<1?`blur(${(1-u)*12+(1-q)*8}px)`:''}}
  {let f=0;for(const[h,g]of[[1.29,.28],[5.46,.35],[12.34,.38],[14.8,.8]])if(t>=h)f=Math.max(f,g*Math.exp(-(t-h)*9));flash.style.opacity=f<.01?0:f;document.getElementById('top').style.opacity=out((t-15.1)/.8)*.9}
  shade.style.opacity=out((t-LOGO+.35)/.8)*.95;const m=cl((t-LOGO)/.45),c=cl((t-LOGO-.12)/.26);logo.style.display=m>0?'':'none';
  
- mark.style.transform=`scale(${1+(1-out(m))*1.1})`;mark.style.opacity=cl(m*3);
  // ACV lands on the hit at 16.98 s, STUDIO slides out of it, then a gold line sweeps under both
  wl.forEach((s,i)=>{if(i<3){const p=cl((t-LOGO-.06)/.32);s.style.opacity=cl(p*2.5);s.style.transform=`scale(${1+(1-p*p*p)*1.3})`;s.style.filter=p<1?`blur(${(1-p)*10}px)`:''}else{const p=out((t-LOGO-.38-(i-4)*.035)/.45);s.style.opacity=p;s.style.transform=`translateX(${(1-p)*70}px)`}});
  const u=out((t-LOGO-.5)/.7);line.style.transform=`scaleX(${u})`;line.style.opacity=u};
