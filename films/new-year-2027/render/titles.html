@@ -4,11 +4,12 @@
 .c{position:absolute;left:0;right:0;text-align:center;font-family:'Archivo Variable';font-stretch:125%;font-weight:800;line-height:.98;letter-spacing:-.015em;text-transform:uppercase;white-space:nowrap}
 .w{display:inline-block;margin:0 .11em}.l{display:inline-block}.g{color:#ffb547}.t{font-weight:400;letter-spacing:.01em}
 #shade{position:absolute;left:0;right:0;bottom:0;height:690px;background:linear-gradient(transparent,#060a14d0 24%,#060a14f0 60%,#060a14)}#top{position:absolute;left:0;right:0;top:0;height:460px;background:linear-gradient(#060a14e0,#060a14b8 60%,transparent)}#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#ffe2ac,#ffb54788 45%,#ffb54722 80%)}
-#logo{position:absolute;left:0;right:0;top:1375px;height:190px;display:flex;justify-content:center;align-items:center;gap:34px;font-family:'Archivo Variable';font-stretch:125%;font-size:104px;letter-spacing:-.01em;line-height:1;color:#fff}
+#logo{position:absolute;left:0;right:0;top:1375px;height:250px;display:flex;justify-content:center;align-items:center;gap:34px;font-family:'Archivo Variable';font-stretch:125%;font-size:104px;letter-spacing:-.01em;line-height:1;color:#fff}
 #word{display:flex;font-weight:800}#word span{display:inline-block}#word .st{color:#ffb547;font-weight:400;letter-spacing:.03em}
 #line{height:5px;margin-top:20px;border-radius:3px;background:linear-gradient(90deg,#ffb54700,#ffb547 45%,#fff3d6);transform-origin:0 50%}
+#url{font-size:46px;font-weight:500;letter-spacing:.06em;margin-top:26px;text-align:center;color:#fff}
 </style><body><div id=top></div><div id=shade></div><div id=flash></div>
-<div id=logo><div><div id=word></div><div id=line></div></div></div>
+<div id=logo><div><div id=word></div><div id=line></div><div id=url>acvstudio.in</div></div></div>
 <script>
 // a..b film seconds, y top, s size; w = [text, class, delay]
 const L=[
@@ -29,5 +30,5 @@ window.at=t=>{for(const l of L){const v=t>=l.a&&t<l.b;l.e.style.display=v?'':'no
  
  // ACV lands on the hit at 16.98 s, STUDIO slides out of it, then a gold line sweeps under both
  wl.forEach((s,i)=>{if(i<3){const p=cl((t-LOGO-.06)/.32);s.style.opacity=cl(p*2.5);s.style.transform=`scale(${1+(1-p*p*p)*1.3})`;s.style.filter=p<1?`blur(${(1-p)*10}px)`:''}else{const p=out((t-LOGO-.38-(i-4)*.035)/.45);s.style.opacity=p;s.style.transform=`translateX(${(1-p)*70}px)`}});
- const u=out((t-LOGO-.5)/.7);line.style.transform=`scaleX(${u})`;line.style.opacity=u};
+ const u=out((t-LOGO-.5)/.7);line.style.transform=`scaleX(${u})`;line.style.opacity=u;const w=out((t-LOGO-.85)/.5),e=document.getElementById('url');e.style.opacity=w;e.style.transform=`translateY(${(1-w)*24}px)`};
 </script>
