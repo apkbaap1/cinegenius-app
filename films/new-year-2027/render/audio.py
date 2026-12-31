@@ -74,8 +74,8 @@ for a_,p in F:
     b=H+a_+.08;put(boom(130,48,.9,16),b,.18,p*.7,.9)
     for _ in range(45):
         q=int(.018*SR);x=rng.standard_normal(q)*np.exp(-np.arange(q)/SR*350);put(bp(x,1800,8000),b+.2+rng.gamma(2,.25),.06*rng.uniform(.3,1),np.clip(p+rng.uniform(-.3,.3),-1,1),.6)
-# logo: the clapper shuts
-q=int(.09*SR);x=rng.standard_normal(q)*np.exp(-np.arange(q)/SR*75);put(bp(x,700,6500),LG,.75,0,.5);put(boom(100,42,1.6,12),LG,.5,0,.5)
+# logo: ACV lands on a low hit
+put(boom(100,36,1.8,9),LG,.62,0,.6)
 for k_ in (74,81,86): put(note(m(k_),3,.9),LG,.10,0,1.)
 x=np.arange(int(2.8*SR))/SR
 for ch in (0,1):
